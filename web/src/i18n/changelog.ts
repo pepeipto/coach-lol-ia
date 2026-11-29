@@ -4,6 +4,11 @@ import type { Idioma } from './idiomas.ts';
 
 export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>> = {
   en: {
+    '3.23.3': [
+      "Enemy jungler: kill and objective warnings now say who really did it; if the jungler dies, it no longer says they got the kill.",
+      "Overlay: the style picker shows a real preview, what changes and who each style is best for.",
+      "Improvements made in collaboration with AI.",
+    ],
     '3.23.2': [
       "Overlay: animations now last only as long as needed instead of running forever, so the game keeps its FPS.",
       "Improvements made in collaboration with AI.",
@@ -167,6 +172,11 @@ export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>>
     ],
   },
   'pt-br': {
+    '3.23.3': [
+      "Caçador inimigo: os avisos de abate e de objetivos agora dizem quem realmente fez; se o caçador morre, não diz mais que ele levou o abate.",
+      "Overlay: o seletor de estilos mostra uma prévia real, o que muda e para quem cada estilo é ideal.",
+      "Melhorias feitas em colaboração com IA.",
+    ],
     '3.23.2': [
       "Overlay: as animações duram só o necessário e não ficam rodando sem parar, para o jogo não perder FPS.",
       "Melhorias feitas em colaboração com IA.",
@@ -330,6 +340,11 @@ export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>>
     ],
   },
   fr: {
+    '3.23.3': [
+      "Jungler ennemi : les alertes de kill et d'objectifs disent maintenant qui l'a vraiment fait ; si le jungler meurt, elles ne disent plus qu'il a pris le kill.",
+      "Overlay : le sélecteur de styles montre un vrai aperçu, ce qui change et pour qui chaque style est idéal.",
+      "Améliorations réalisées en collaboration avec l'IA.",
+    ],
     '3.23.2': [
       "Overlay : les animations ne durent que le nécessaire au lieu de tourner sans fin, pour que le jeu garde ses FPS.",
       "Améliorations réalisées en collaboration avec l'IA.",
@@ -493,6 +508,11 @@ export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>>
     ],
   },
   de: {
+    '3.23.3': [
+      "Gegnerischer Jungler: Kill- und Objective-Warnungen sagen jetzt, wer es wirklich war; stirbt der Jungler, heißt es nicht mehr, er habe den Kill geholt.",
+      "Overlay: Die Stilauswahl zeigt eine echte Vorschau, was sich ändert und für wen jeder Stil ideal ist.",
+      "Verbesserungen in Zusammenarbeit mit KI.",
+    ],
     '3.23.2': [
       "Overlay: Animationen laufen nur so lange wie nötig statt endlos, damit das Spiel seine FPS behält.",
       "Verbesserungen in Zusammenarbeit mit KI.",

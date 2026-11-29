@@ -11,6 +11,15 @@ export interface EntradaNovedades {
 
 export const NOVEDADES: EntradaNovedades[] = [
   {
+    version: '3.23.3',
+    fecha: '2026-11-29',
+    puntos: [
+      'Jungla enemigo: los avisos de kill y de objetivos dicen ahora quién lo hizo de verdad; si el jungla muere, ya no dice que se lleva la kill.',
+      'Overlay: el selector de estilos enseña una muestra real, qué cambia y para quién es ideal cada estilo.',
+      'Mejoras hechas en colaboración con IA.',
+    ],
+  },
+  {
     version: '3.23.2',
     fecha: '2026-11-18',
     puntos: [
