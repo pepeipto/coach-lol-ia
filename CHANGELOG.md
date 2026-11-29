@@ -2,6 +2,12 @@
 
 Todas las versiones de la app, de la más reciente a la más antigua. La vista «Novedades» de la app se genera a partir de `app/src/shared/novedades.ts`, que debe coincidir con este archivo (lo comprueba una prueba automática).
 
+## [3.23.3] - 2026-11-29
+
+- Jungla enemigo: los avisos de kill y de objetivos dicen ahora quién lo hizo de verdad; si el jungla muere, ya no dice que se lleva la kill.
+- Overlay: el selector de estilos enseña una muestra real, qué cambia y para quién es ideal cada estilo.
+- Mejoras hechas en colaboración con IA.
+
 ## [3.23.2] - 2026-11-18
 
 - Overlay: las animaciones duran lo justo y ya no siguen en marcha sin fin, para que el juego no baje de FPS.
