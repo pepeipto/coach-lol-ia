@@ -705,5 +705,3 @@
 .aviso-coach-ondas i { animation-iteration-count: 4; }
 .ov-flecha-chevron, .ov-camp.pronto::after { animation-iteration-count: 4; }
 [data-estilo='neon'] .ov-cs::after, [data-estilo='neon'] .ov-proximo::after, [data-estilo='neon'] .ov-jungla::after, [data-estilo='neon'] .ov-reliquias::after, [data-estilo='neon'] .ov-compra::after, [data-estilo='neon'] .ov-aumentos::after { animation-iteration-count: 2; }
-.ov-peligro::after, .ov-peligro-humo { animation-iteration-count: 2; }
-.ov-peligro-tira svg { animation: none !important; will-change: auto; }
