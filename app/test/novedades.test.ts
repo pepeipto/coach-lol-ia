@@ -40,7 +40,8 @@ describe('novedades', () => {
     expect(NOVEDADES[0]!.version).toBe('3.23.3');
     expect(NOVEDADES[0]!.puntos[0]).toMatch(/Jungla enemigo/);
     expect(NOVEDADES[0]!.puntos[1]).toMatch(/selector de estilos/);
-    expect(NOVEDADES[0]!.puntos[2]).toMatch(/IA/);
+    expect(NOVEDADES[0]!.puntos[2]).toMatch(/marca de sangre/);
+    expect(NOVEDADES[0]!.puntos[3]).toMatch(/IA/);
   });
 
   it('la 3.23.2 anuncia las animaciones acotadas por los FPS y la colaboración con IA', () => {
