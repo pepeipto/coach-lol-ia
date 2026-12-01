@@ -7,6 +7,7 @@ export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>>
     '3.23.3': [
       "Enemy jungler: kill and objective warnings now say who really did it; if the jungler dies, it no longer says they got the kill.",
       "Overlay: the style picker shows a real preview, what changes and who each style is best for.",
+      "Overlay: new blood mark on the possible-gank warning, with our own images and no looping animations.",
       "Improvements made in collaboration with AI.",
     ],
     '3.23.2': [
@@ -175,6 +176,7 @@ export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>>
     '3.23.3': [
       "Caçador inimigo: os avisos de abate e de objetivos agora dizem quem realmente fez; se o caçador morre, não diz mais que ele levou o abate.",
       "Overlay: o seletor de estilos mostra uma prévia real, o que muda e para quem cada estilo é ideal.",
+      "Overlay: nova marca de sangue no aviso de possível gank, com imagens próprias e sem animações em loop.",
       "Melhorias feitas em colaboração com IA.",
     ],
     '3.23.2': [
@@ -343,6 +345,7 @@ export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>>
     '3.23.3': [
       "Jungler ennemi : les alertes de kill et d'objectifs disent maintenant qui l'a vraiment fait ; si le jungler meurt, elles ne disent plus qu'il a pris le kill.",
       "Overlay : le sélecteur de styles montre un vrai aperçu, ce qui change et pour qui chaque style est idéal.",
+      "Overlay : nouvelle marque de sang sur l'alerte de gank possible, avec nos propres images et sans animations en boucle.",
       "Améliorations réalisées en collaboration avec l'IA.",
     ],
     '3.23.2': [
@@ -511,6 +514,7 @@ export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>>
     '3.23.3': [
       "Gegnerischer Jungler: Kill- und Objective-Warnungen sagen jetzt, wer es wirklich war; stirbt der Jungler, heißt es nicht mehr, er habe den Kill geholt.",
       "Overlay: Die Stilauswahl zeigt eine echte Vorschau, was sich ändert und für wen jeder Stil ideal ist.",
+      "Overlay: Neues Blutzeichen bei der Warnung vor einem möglichen Gank, mit eigenen Bildern und ohne Endlosanimationen.",
       "Verbesserungen in Zusammenarbeit mit KI.",
     ],
     '3.23.2': [

@@ -16,6 +16,7 @@ export const NOVEDADES: EntradaNovedades[] = [
     puntos: [
       'Jungla enemigo: los avisos de kill y de objetivos dicen ahora quién lo hizo de verdad; si el jungla muere, ya no dice que se lleva la kill.',
       'Overlay: el selector de estilos enseña una muestra real, qué cambia y para quién es ideal cada estilo.',
+      'Overlay: nueva marca de sangre en el aviso de posible gank, con imágenes propias y sin animaciones en bucle.',
       'Mejoras hechas en colaboración con IA.',
     ],
   },
