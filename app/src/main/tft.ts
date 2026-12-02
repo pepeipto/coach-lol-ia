@@ -8,7 +8,7 @@ import {
   type NombreTft,
 } from '@coach/shared';
 import { COMPONENTES_TFT, RECETAS_TFT, recetaDe, type ChuletaTftVista, type CompChuletaTft } from '../shared/tftChuleta';
-import type { CompTftVista, ElementoTftVista, ObjetosCampeonTftVista, RespuestaObjetosTft, RespuestaTft } from '../shared/tiposApp';
+import type { CompTftVista, ElementoTftVista, ObjetosCampeonTftVista, RespuestaCampeonesTft, RespuestaObjetosTft, RespuestaTft } from '../shared/tiposApp';
 
 /*
  * TFT en la app (fuera de la partida, política de Riot): la tier list de composiciones y los mejores objetos de cada
@@ -257,6 +257,35 @@ export function crearClienteTft(o: { urlServidor: string; fetch?: typeof fetch; 
       };
     },
 
+    /**
+     * Planificador de equipo: las unidades del set más reciente (el de mayor número en los ids «TFT19_…»), con coste,
+     * nombre e icono. Data Dragon primero; sin su archivo (set recién salido), CommunityDragon.
+     */
+    async campeones(versionApp: string, locale: string): Promise<RespuestaCampeonesTft> {
+      const version = await versionTft(versionApp);
+      let crudo: Record<string, EntradaDDragonTft> = await archivo(version, locale, 'tft-champion');
+      let ids = Object.entries(crudo).map(([k, e]) => e?.id ?? k);
+      if (ids.length === 0) {
+        const cd = await cdragon(locale);
+        crudo = cd?.campeon ?? {};
+        ids = Object.entries(crudo).map(([k, e]) => e?.id ?? k);
+      }
+      const numero = (id: string) => Number(/^TFT(\d+)_/i.exec(id)?.[1] ?? 0);
+      const mayor = Math.max(0, ...ids.map(numero));
+      if (mayor === 0) return { ok: false, motivo: ids.length === 0 ? 'sin_conexion' : 'sin_datos' };
+      const idx = await indicesDe(version, locale);
+      const costeDe = new Map(Object.entries(crudo).map(([k, e]) => [e?.id ?? k, e?.cost] as const));
+      const campeones = ids
+        .filter((id) => numero(id) === mayor && (costeDe.get(id) ?? 1) > 0 && REGEX_UNIDAD_TFT.test(id))
+        .map((id) => {
+          const el = elemento(version, id, idx.campeon(id));
+          const coste = el.coste ?? costeDe.get(id);
+          return coste ? { ...el, coste } : el;
+        })
+        .sort((a, b) => (a.coste ?? 9) - (b.coste ?? 9) || a.nombre.localeCompare(b.nombre));
+      return campeones.length > 0 ? { ok: true, set: mayor, campeones } : { ok: false, motivo: 'sin_datos' };
+    },
+
     /** Mejores objetos de una unidad (id interno). */
     async objetos(versionApp: string, locale: string, id: string): Promise<RespuestaObjetosTft> {
       if (!REGEX_UNIDAD_TFT.test(id)) return { ok: false, motivo: 'sin_datos' };
@@ -305,6 +334,7 @@ export function crearClienteTft(o: { urlServidor: string; fetch?: typeof fetch; 
 /**
  * IPC de TFT (solo la ventana principal):
  * - 'coach:tft': la tier list del parche.
+ * - 'coach:tft-campeones': las unidades del set actual (planificador de equipo).
  * - 'coach:tft-objetos' (id): los mejores objetos de una unidad.
  * - 'coach:tft-objetos-unidades' (ids): los objetos recomendados de varias unidades (bajo cada retrato).
  */
@@ -314,7 +344,7 @@ export function registrarIpcTft(
     esPrincipal: (sender: unknown) => boolean;
     version: () => Promise<string>;
     locale: () => string;
-    cliente: () => Pick<ReturnType<typeof crearClienteTft>, 'comps' | 'objetos' | 'objetosUnidades'>;
+    cliente: () => Pick<ReturnType<typeof crearClienteTft>, 'comps' | 'objetos' | 'objetosUnidades' | 'campeones'>;
   },
 ): void {
   ipc.handle('coach:tft', async (e): Promise<RespuestaTft> => {
@@ -326,6 +356,16 @@ export function registrarIpcTft(
       return { ok: false, motivo: 'sin_conexion' };
     }
     return o.cliente().comps(version, o.locale());
+  });
+  ipc.handle('coach:tft-campeones', async (e): Promise<RespuestaCampeonesTft> => {
+    if (!o.esPrincipal(e.sender)) throw new Error('Remitente no permitido');
+    let version: string;
+    try {
+      version = await o.version();
+    } catch {
+      return { ok: false, motivo: 'sin_conexion' };
+    }
+    return o.cliente().campeones(version, o.locale());
   });
   ipc.handle('coach:tft-objetos', async (e, id): Promise<RespuestaObjetosTft> => {
     if (!o.esPrincipal(e.sender)) throw new Error('Remitente no permitido');

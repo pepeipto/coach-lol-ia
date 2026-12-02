@@ -751,6 +751,11 @@ export interface ObjetosCampeonTftVista {
   populares: (ElementoTftVista & { frecuencia: number })[];
 }
 
+/** Respuesta de 'coach:tft-campeones': todas las unidades del set actual (para el planificador de equipo). */
+export type RespuestaCampeonesTft =
+  | { ok: true; set: number; campeones: ElementoTftVista[] }
+  | { ok: false; motivo: 'sin_datos' | 'sin_conexion' };
+
 /** Respuesta de 'coach:tft-objetos'. */
 export type RespuestaObjetosTft = { ok: true; objetos: ObjetosCampeonTftVista } | { ok: false; motivo: 'sin_datos' | 'sin_conexion' };
 
@@ -938,6 +943,8 @@ export interface ApiCoach {
   tft?(): Promise<RespuestaTft>;
   /** TFT: mejores objetos de una unidad, por su id interno ('coach:tft-objetos'). */
   tftObjetos?(id: string): Promise<RespuestaObjetosTft>;
+  /** TFT: unidades del set actual, para el planificador de equipo ('coach:tft-campeones'). */
+  tftCampeones?(): Promise<RespuestaCampeonesTft>;
   /** Objetos recomendados de varias unidades (bajo cada retrato de la pestaña TFT). */
   tftObjetosUnidades?(ids: string[]): Promise<Record<string, ElementoTftVista[]>>;
   /** 3.9: importa la build del cruce contra el rival de tu línea ('coach:importar-enfrentamiento'). */
