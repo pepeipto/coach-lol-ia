@@ -1,42 +1,42 @@
 {
   "es": {
-    "archivo": "voz-pack-es-1aad6dfa13d9.tar.gz",
-    "bytes": 57967310,
-    "sha256": "1aad6dfa13d994cea4723bee2b97ee7d9f9f7115e14622ecdd247c236bc231ae",
+    "archivo": "voz-pack-es-10d43908dac5.tar.gz",
+    "bytes": 58186169,
+    "sha256": "10d43908dac5174a405a113a1a87818dfe80bb284721189fec280e2fe28afaa8",
     "modelo": "eleven_flash_v2_5",
     "fecha": "2026-10-19",
-    "segmentos": 1867
+    "segmentos": 1885
   },
   "en": {
-    "archivo": "voz-pack-en-33e576a99b7d.tar.gz",
-    "bytes": 43711284,
-    "sha256": "33e576a99b7d3694e32d213319e2f2a9b3c2f40e39562452baca39f55eba5e20",
+    "archivo": "voz-pack-en-b5d4524410ea.tar.gz",
+    "bytes": 43922938,
+    "sha256": "b5d4524410ea5f5e31e7963ca34d575b5317db136a3e75dfa180aa7e3dc27a8d",
     "modelo": "eleven_flash_v2_5",
     "fecha": "2026-11-10",
-    "segmentos": 1770
+    "segmentos": 1788
   },
   "pt-BR": {
-    "archivo": "voz-pack-pt-BR-f526a14061af.tar.gz",
-    "bytes": 56293654,
-    "sha256": "f526a14061af9f593156af884721a707869cd408ef3a24403a6d49e606fdacb7",
+    "archivo": "voz-pack-pt-BR-af5e099802e5.tar.gz",
+    "bytes": 56519688,
+    "sha256": "af5e099802e5f21c1466df08b840379028135d997955a7a3e58ea1266adb4a03",
     "modelo": "eleven_flash_v2_5",
     "fecha": "2026-11-10",
-    "segmentos": 1898
+    "segmentos": 1916
   },
   "fr": {
-    "archivo": "voz-pack-fr-1cf713542a49.tar.gz",
-    "bytes": 64146119,
-    "sha256": "1cf713542a49d5e9c7a71eea27b4f0a9d46ef2218c3b544c0bc7ac9f344d714e",
+    "archivo": "voz-pack-fr-02e99c7b31c8.tar.gz",
+    "bytes": 64487543,
+    "sha256": "02e99c7b31c8250a8bd06025445e45b9cb063c43e476d334ee1e6d8946f3d922",
     "modelo": "eleven_flash_v2_5",
     "fecha": "2026-11-10",
-    "segmentos": 1895
+    "segmentos": 1916
   },
   "de": {
-    "archivo": "voz-pack-de-9786cdb63177.tar.gz",
-    "bytes": 54217398,
-    "sha256": "9786cdb6317714004b7304f819dcf7836845265678b93216cdf3d61bf917f697",
+    "archivo": "voz-pack-de-60d6f17306a1.tar.gz",
+    "bytes": 55014814,
+    "sha256": "60d6f17306a18d63ee6aaff0fe1a5bf37e0ec0e4a16b25c82ad2916f81b59629",
     "modelo": "eleven_flash_v2_5",
     "fecha": "2026-11-10",
-    "segmentos": 1760
+    "segmentos": 1791
   }
 }
