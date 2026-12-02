@@ -2,6 +2,7 @@ import type { Build, Rol } from '@coach/shared';
 import { ArrowDown, ArrowUp, Ban, CalendarClock, Hand, Medal, Minus, Swords, TriangleAlert, Trophy, WifiOff } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { localeActual, t } from '../../../shared/i18n';
+import { parcheVisible } from '../../../shared/parche';
 import type { EstadoPrincipal } from '../../../shared/tiposApp';
 import { claveColaNormal, nombreRotativo } from '../../../shared/colas';
 import { clases, Insignia } from '../../comun/componentes';
@@ -130,11 +131,11 @@ export function CabeceraCampeon({ seleccion, version, onCambiarRol, accion, cifr
               )}
               {resultado.estado === 'sin_conexion' ? (
                 <Insignia tono="aviso" icono={<WifiOff size={13} />}>
-                  {t('estado.sinConexion', { parche: resultado.build.parche })}
+                  {t('estado.sinConexion', { parche: parcheVisible(resultado.build.parche) })}
                 </Insignia>
               ) : (
                 <Insignia tono="oro" icono={<CalendarClock size={13} />}>
-                  {t('estado.parche', { parche: resultado.build.parche })}
+                  {t('estado.parche', { parche: parcheVisible(resultado.build.parche) })}
                 </Insignia>
               )}
             </div>

@@ -151,3 +151,11 @@ describe('selector de variantes', () => {
     }
   });
 });
+
+describe('contracción «del»', () => {
+  it('«de el» se dice «del»; los nombres propios y «de él» no se tocan', () => {
+    expect(limpiarEspacios('Antes de el dragón ancestral, no mueras')).toBe('Antes del dragón ancestral, no mueras');
+    expect(limpiarEspacios('De el Barón desde el río')).toBe('Del Barón desde el río');
+    expect(limpiarEspacios('La torre de El Heraldo, cerca de él')).toBe('La torre de El Heraldo, cerca de él');
+  });
+});

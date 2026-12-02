@@ -1,4 +1,5 @@
 import { textosDe, type Idioma } from '../../shared/i18n';
+import { limpiarEspacios } from '../consejos/variantes';
 
 /** Como mucho estas frases se preparan al empezar una partida (el resto se sintetiza al vuelo y queda en caché). */
 export const MAX_PRECALENTAR = 160;
@@ -34,7 +35,7 @@ export function frasesParaPrecalentar(idioma: Idioma, max = MAX_PRECALENTAR): st
     else if (huecos.length === 1) {
       // Las plantillas en plural (…Plural) solo con los objetivos en plural (las larvas), y al revés.
       const grupo = grupos[huecos[0]! + (k.endsWith('Plural') ? 'Plural' : '')] ?? [];
-      for (const valor of grupo) salida.add(texto.replace(HUECO, valor));
+      for (const valor of grupo) salida.add(limpiarEspacios(texto.replace(HUECO, valor)));
     }
   }
   return [...salida].filter((f) => f.trim().length > 0 && f.length <= 300).slice(0, max);

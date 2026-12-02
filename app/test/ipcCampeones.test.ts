@@ -188,3 +188,29 @@ describe("IPC 'coach:build-de' por modo", () => {
   });
 });
 
+
+describe("IPC 'coach:aumentos'", () => {
+  it('solo atiende a la ventana principal y valida el campeón', async () => {
+    const { invocar, principal } = montar();
+    await expect(invocar('coach:aumentos', {})).rejects.toThrow('Remitente no permitido');
+    await expect(invocar('coach:aumentos', principal, '../x')).rejects.toThrow('Argumentos no válidos');
+    await expect(invocar('coach:aumentos', principal, 5)).rejects.toThrow('Argumentos no válidos');
+  });
+
+  it('sin campeón devuelve los aumentos con nombre y sin tier, y los campeones', async () => {
+    const { invocar, principal } = montar();
+    const r = (await invocar('coach:aumentos', principal)) as { ok: boolean; aumentos: { id: number; nombre: string; tier?: string }[]; campeones: unknown[]; campeon: string | null };
+    expect(r.ok).toBe(true);
+    expect(r.aumentos.map((a) => a.nombre)).toEqual(['Daño Habilidoso']);
+    expect(r.aumentos[0]!.tier).toBeUndefined();
+    expect(r.campeones).toHaveLength(3);
+    expect(r.campeon).toBeNull();
+  });
+
+  it('con un campeón añade el tier de encaje (nunca victorias)', async () => {
+    const { invocar, principal } = montar();
+    const r = (await invocar('coach:aumentos', principal, 'Ahri')) as { aumentos: { tier?: string }[]; campeon: string | null };
+    expect(r.campeon).toBe('Ahri');
+    expect(['S', 'A', 'B', 'C']).toContain(r.aumentos[0]!.tier);
+  });
+});

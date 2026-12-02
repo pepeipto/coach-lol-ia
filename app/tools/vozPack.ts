@@ -4,6 +4,7 @@
  * cómo se revisa la voz de ElevenLabs y cómo se traducen sus errores. Sin red ni disco: se prueba sola.
  */
 import { createHash } from 'node:crypto';
+import { limpiarEspacios } from '../src/main/consejos/variantes';
 import { normalizarSegmento } from '../src/main/voz/segmentos';
 
 export type Prioridad = 1 | 2 | 3 | 4 | 5;
@@ -24,16 +25,23 @@ export interface Segmento {
 }
 
 /** Prefijos de los textos que la voz dice (las plantillas que trae la app; se pueden ampliar con --prefijos). */
-export const PREFIJOS_VOZ = ['voz.', 'fase.', 'junglaEnemiga.aviso', 'junglaEnemiga.ruta.', 'junglaEnemiga.objetivo.', 'junglaEnemiga.estructura.'];
+export const PREFIJOS_VOZ = ['voz.', 'fase.', 'analisis.voz.', 'junglaEnemiga.aviso', 'junglaEnemiga.ruta.', 'junglaEnemiga.objetivo.', 'junglaEnemiga.estructura.'];
 /** Grupos de frases que suenan más a menudo: van primero si el presupuesto no da para todo. */
 const FRECUENTES = ['voz.obj', 'voz.objetivo', 'voz.dragon', 'voz.tomado', 'voz.robo', 'voz.alma', 'voz.nivel', 'voz.habilidad', 'voz.combate', 'voz.muerte', 'voz.economia', 'voz.compra', 'voz.jungla'];
 /** Una plantilla con un solo hueco y como mucho estos valores se graba entera para cada valor (suena más natural). */
 export const MAX_EXPANDIR = 12;
 export const NUMEROS = Array.from({ length: 61 }, (_, i) => String(i));
+/** El minuto del primer gankeo de la ruta del jungla (entre 2 y 4) lleva un decimal: «2,5» se graba como un solo clip. */
+const minutosConDecimal = (locale: string) =>
+  Array.from({ length: 21 }, (_, i) => 20 + i)
+    .filter((d) => d % 10 !== 0)
+    .map((d) => (d / 10).toLocaleString(locale, { maximumFractionDigits: 1 }));
+/** Sin repetidos al grabar («El Heraldo» y «el Heraldo» son el mismo clip); se queda el primero. */
+const sinRepetir = (valores: string[]) => [...new Map([...valores].reverse().map((v) => [normalizarSegmento(v), v])).values()].reverse();
 const HUECO = /\{(\w+)\}/g;
 
 /** Valores de cada hueco ({objeto}, {campeon}…) y su prioridad. */
-export type Valores = Record<string, { valores: string[]; prioridad: Prioridad }>;
+export type Valores = Record<string, { valores: string[]; prioridad: Prioridad; dichos?: string[] }>;
 
 const valoresDe = (textos: Record<string, string>, prefijos: string[]) =>
   Object.entries(textos)
@@ -45,9 +53,16 @@ const valoresDe = (textos: Record<string, string>, prefijos: string[]) =>
  * de Data Dragon (campeones y objetos del idioma) y los números 0-60. Un hueco `{x}` sin proveedor propio toma
  * los textos `voz.x.*`, `voz.xNombre.*` y `junglaEnemiga.x.*`.
  */
-export function valoresDeHuecos(textos: Record<string, string>, ddragon: { campeones: string[]; objetos: string[] }, huecos: Iterable<string>): Valores {
+export function valoresDeHuecos(
+  textos: Record<string, string>,
+  ddragon: { campeones: string[]; objetos: string[] },
+  huecos: Iterable<string>,
+  locale = 'es',
+): Valores {
   const salida: Valores = {
-    objetivo: { valores: [...valoresDe(textos, ['voz.dragon.']), ...valoresDe(textos, ['objetivo.'])], prioridad: 2 },
+    // La voz rellena {objetivo} con `voz.nombre.*` («el dragón ancestral»); `objetivo.*` son los rótulos ya grabados.
+    objetivo: { valores: sinRepetir([...valoresDe(textos, ['objetivo.']), ...valoresDe(textos, ['voz.nombre.'])]), prioridad: 2, dichos: valoresDe(textos, ['voz.nombre.']) },
+    minuto: { valores: [...NUMEROS, ...minutosConDecimal(locale)], prioridad: 3 },
     campamento: { valores: valoresDe(textos, ['jungla.voz.']), prioridad: 2 },
     habilidad: { valores: ['Q', 'W', 'E', 'R'], prioridad: 2 },
     campeon: { valores: ddragon.campeones, prioridad: 4 },
@@ -110,7 +125,13 @@ export function recogerSegmentos(plantillas: [string, string][], valores: Valore
     for (const h of faltan) sinValores.add(h);
     if (faltan.length) continue;
     if (huecos.length === 1 && valores[huecos[0]!]!.valores.length <= MAX_EXPANDIR) {
-      for (const valor of valores[huecos[0]!]!.valores) añadir(v.replace(HUECO, valor), p);
+      const { valores: todos, dichos = [] } = valores[huecos[0]!]!;
+      const trasDe = /\bde \{/i.test(v);
+      for (const valor of todos) {
+        // «antes de {objetivo}»: con el nombre tal como lo dice la voz («el Barón», no el rótulo «El Barón»), para que se contraiga en «del».
+        const dicho = trasDe ? dichos.find((d) => d.startsWith('el ') && normalizarSegmento(d) === normalizarSegmento(valor)) : undefined;
+        añadir(limpiarEspacios(v.replace(HUECO, dicho ?? valor)), p);
+      }
       continue;
     }
     for (const parte of v.split(HUECO).filter((_, i) => i % 2 === 0)) añadir(parte, p);

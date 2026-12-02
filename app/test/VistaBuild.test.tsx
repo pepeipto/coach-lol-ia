@@ -65,7 +65,7 @@ describe('VistaCampeon (build)', () => {
   it('con una build muestra Importar, el parche y el porcentaje', () => {
     render(<VistaCampeon estado={estado({ estado: 'ok', build })} {...props} />);
     expect(screen.getByRole('button', { name: 'Importar' })).toBeTruthy();
-    expect(screen.getByText('Datos del parche 15.20')).toBeTruthy();
+    expect(screen.getByText('Datos del parche 25.20')).toBeTruthy();
     expect(screen.getByText(/52,3 % de victorias/)).toBeTruthy();
     expect(screen.getByText(/1234 partidas/)).toBeTruthy();
     expect(screen.queryByText(t('ui.mezclaParches'))).toBeNull();
@@ -87,7 +87,7 @@ describe('VistaCampeon (build)', () => {
 
   it('sin conexión muestra el texto de datos sin conexión', () => {
     render(<VistaCampeon estado={estado({ estado: 'sin_conexion', build })} {...props} />);
-    expect(screen.getByText('Datos sin conexión (parche 15.20)')).toBeTruthy();
+    expect(screen.getByText('Datos sin conexión (parche 25.20)')).toBeTruthy();
   });
 
   it('con no_disponible muestra el mensaje y no hay botón', () => {

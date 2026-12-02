@@ -2,6 +2,14 @@
 
 Todas las versiones de la app, de la más reciente a la más antigua. La vista «Novedades» de la app se genera a partir de `app/src/shared/novedades.ts`, que debe coincidir con este archivo (lo comprueba una prueba automática).
 
+## [3.24.0] - 2026-12-02
+
+- Voz: la voz de más calidad del coach queda completa en los 5 idiomas, con los objetivos, el minuto de la ruta y el aviso de «Tu análisis está listo».
+- El parche se muestra con el número que ve el jugador (26.x) y avisa cuando un tier tiene pocas partidas y es poco fiable.
+- Nueva página «Aumentos» de ARAM: Caos, con buscador, rarezas, etiquetas y tier de encaje con tu campeón.
+- Jungla automática (experimental, viene apagada): marca sola el siguiente campamento de tu ruta al detectar que has limpiado uno.
+- Mejoras hechas en colaboración con IA.
+
 ## [3.23.3] - 2026-11-29
 
 - Jungla enemigo: los avisos de kill y de objetivos dicen ahora quién lo hizo de verdad; si el jungla muere, ya no dice que se lleva la kill.

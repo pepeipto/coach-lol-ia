@@ -4,6 +4,7 @@ import type { Ajustes, AvisoOverlay, EstadoCarga, EstadoJungla, EstadoOverlay, E
 import { esIdReliquia, estadoReliquias, marcarReliquia as marcarUnaReliquia, type MarcasReliquias } from '../../shared/reliquias';
 import { VisibilidadAumentos } from '../consejos/visibilidadAumentos';
 import { CAMPAMENTOS_JUNGLA, estadoJungla, marcarCampamento, type MarcasJungla } from '../consejos/jungla';
+import { DetectorLimpieza, marcarAutomatico, RUTAS_JUNGLA, siguienteDeRuta } from '../../shared/junglaAuto';
 import { FiltroAvisos } from '../consejos/antispam';
 import { cs10Tras, generarIndicaciones, resumenOverlay } from '../consejos/motor';
 import { AvisadorJunglaEnemiga, type AvisoJunglaEnemiga } from '../consejos/junglaEnemiga';
@@ -142,6 +143,9 @@ export function crearOrquestadorPartida(dep: Dependencias) {
   let tenidos = new RegistroTenidos();
   /** Campamentos marcados a mano y último estado (para saber el tiempo de partida al marcar). */
   let marcas: MarcasJungla = {};
+  /** Jungla automática (experimental): detector de limpiezas por el marcador de monstruos y posición en la ruta. */
+  const detectorLimpieza = new DetectorLimpieza();
+  let punteroRuta = 0;
   /** 3.9: reliquias de vida marcadas a mano (ARAM y ARAM: Caos). */
   let marcasReliquias: MarcasReliquias = {};
   let ultimo: EstadoPartida | null = null;
@@ -167,6 +171,17 @@ export function crearOrquestadorPartida(dep: Dependencias) {
 
   /** La jungla solo existe en la Grieta: fuera (ARAM, ARAM: Caos y Arena) ni se envía ni se marca. */
   const junglaActiva = () => dep.obtenerAjustes().overlay.widgets.jungla.activo && esGrieta(ultimo?.modo);
+  /** Con la ruta automática encendida, una limpieza detectada marca el siguiente campamento de la ruta. */
+  function junglaAutomatica(estado: EstadoPartida): void {
+    const auto = dep.obtenerAjustes().junglaAuto;
+    if (!auto?.activa || !junglaActiva() || estado.cs === undefined) return detectorLimpieza.reiniciar();
+    const cuando = detectorLimpieza.alEstado(estado.tiempo, estado.cs);
+    if (cuando === null) return;
+    const siguiente = siguienteDeRuta(RUTAS_JUNGLA[auto.inicio], punteroRuta, marcas, cuando);
+    if (!siguiente) return;
+    punteroRuta = siguiente.puntero;
+    marcas = marcarAutomatico(marcas, siguiente.id, cuando);
+  }
   function enviarJungla(): void {
     if (ultimo && junglaActiva()) dep.overlay.enviarJungla?.(estadoJungla(marcas, ultimo.tiempo, ultimo.equipo));
   }
@@ -203,6 +218,7 @@ export function crearOrquestadorPartida(dep: Dependencias) {
       ultimo = estado;
       recibidoEn = ahora();
       cs10 = cs10Tras(cs10, estado);
+      junglaAutomatica(estado);
       const resumen = resumenOverlay(estado, ctx.build, ctx.rol, ctx.objetos, ctx.version ?? '', cs10);
       dep.overlay.enviarEstado(resumen);
       const ajustes = dep.obtenerAjustes();
@@ -363,6 +379,8 @@ export function crearOrquestadorPartida(dep: Dependencias) {
     cs10 = null;
     tenidos = new RegistroTenidos();
     marcas = {};
+    detectorLimpieza.reiniciar();
+    punteroRuta = 0;
     marcasReliquias = {};
     ultimo = null;
     visibilidadAumentos.reiniciar();

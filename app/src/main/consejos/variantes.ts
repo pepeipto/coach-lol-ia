@@ -25,8 +25,12 @@ export function clavesVariantes(base: string): readonly string[] {
   return claves;
 }
 
-/** Quita los espacios de más que deja un marcador vacío (p. ej. el tipo de dragón cuando aún no se sabe). */
-export const limpiarEspacios = (texto: string): string => texto.replace(/\s+/g, ' ').trim();
+/**
+ * Repasa una frase ya rellenada: quita los espacios de más que deja un marcador vacío (p. ej. el tipo de dragón cuando
+ * aún no se sabe) y contrae «de el» en «del» («antes de {objetivo}» con «el Barón»). Solo con «el» en minúscula: un
+ * nombre propio («de El…») y el pronombre «él» se quedan como están.
+ */
+export const limpiarEspacios = (texto: string): string => texto.replace(/\s+/g, ' ').replace(/\b([Dd])e el /g, '$1el ').trim();
 
 /** Elige variantes al azar sin repetir la última de cada situación. `aleatorio` se sustituye en las pruebas. */
 export class SelectorVariantes {
@@ -47,7 +51,7 @@ export class SelectorVariantes {
   /** Texto de una variante de `base` en el idioma actual (la clave base si no hay ninguna variante). */
   texto(base: string, params?: Record<string, string | number>): string {
     const claves = clavesVariantes(base);
-    if (claves.length === 0) return t(base, params);
+    if (claves.length === 0) return limpiarEspacios(t(base, params));
     return limpiarEspacios(t(claves[this.indice(base, claves.length)]!, params));
   }
 
