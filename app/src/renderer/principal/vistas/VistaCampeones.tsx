@@ -78,6 +78,16 @@ export function columnasDe(modo: ModoJuego): Columna[] {
   return columnas;
 }
 
+const CLAVE_VISTA = 'coachlolia.campeones.vista';
+type VistaLista = 'rejilla' | 'tabla';
+function vistaGuardada(): VistaLista {
+  try {
+    return localStorage.getItem(CLAVE_VISTA) === 'tabla' ? 'tabla' : 'rejilla';
+  } catch {
+    return 'rejilla';
+  }
+}
+
 const pct = (x: number) => t('formato.porcentaje', { n: porcentaje(x) });
 
 /** Apartado «Campeones»: tier list de todos los campeones (al estilo U.GG/Blitz) y, al pulsar uno, su build. */
@@ -91,6 +101,15 @@ export function VistaCampeones({ estado, importacion, onImportar, onCambiarOpcio
   const [orden, setOrden] = useState<Orden>(ORDEN_POR_DEFECTO);
   const [detalle, setDetalle] = useState<{ campeon: string; rol: Rol | null } | null>(null);
   const busquedaDiferida = useDeferredValue(busqueda);
+  const [vista, setVista] = useState<VistaLista>(vistaGuardada);
+  const cambiarVista = (v: VistaLista) => {
+    setVista(v);
+    try {
+      localStorage.setItem(CLAVE_VISTA, v);
+    } catch {
+      /* sin almacenamiento: solo no se recuerda */
+    }
+  };
 
   useEffect(() => {
     let vigente = true;
@@ -228,11 +247,22 @@ export function VistaCampeones({ estado, importacion, onImportar, onCambiarOpcio
                 ]}
               />
             )}
+            <Pestanas
+              etiqueta={t('campeones.vista')}
+              activa={vista}
+              alCambiar={(id) => cambiarVista(id as VistaLista)}
+              opciones={[
+                { id: 'rejilla', texto: t('campeones.vistaRejilla') },
+                { id: 'tabla', texto: t('campeones.vistaTabla') },
+              ]}
+            />
             {lista && <span className="campeones-cuenta">{t('campeones.resultados', { n: filas.length })}</span>}
           </div>
 
           {respuesta === 'cargando' ? (
             <TablaCargando />
+          ) : vista === 'rejilla' ? (
+            <Rejilla filas={filas} version={lista!.version} modo={modo} alAbrir={setDetalle} />
           ) : (
             <Tabla
               filas={filas}
@@ -249,6 +279,81 @@ export function VistaCampeones({ estado, importacion, onImportar, onCambiarOpcio
           <p className="campeones-leyenda">{t(modo === 'arena' ? 'campeones.leyendaArena' : conRoles ? 'campeones.leyenda' : 'campeones.leyendaSinRol')}</p>
         </>
       )}
+    </div>
+  );
+}
+
+const TIERS_BANDA = ['S', 'A', 'B', 'C'] as const;
+
+/** Escudo del tier (estilo Blitz): grande, con el color de la banda. */
+function Escudo({ tier }: { tier: string }) {
+  return (
+    <span className={`escudo escudo-${tier}`} aria-hidden="true">
+      <svg viewBox="0 0 48 56" width="48" height="56">
+        <path d="M24 2 44 9v18c0 14-9 23-20 27C13 50 4 41 4 27V9z" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="2.5" />
+      </svg>
+      <b>{tier}</b>
+    </span>
+  );
+}
+
+/** Vista en rejilla: una banda de color por tier con los campeones como fichas (icono, nombre y victorias). */
+function Rejilla({
+  filas,
+  version,
+  modo,
+  alAbrir,
+}: {
+  filas: Fila[];
+  version: string;
+  modo: ModoJuego;
+  alAbrir: (f: { campeon: string; rol: Rol | null }) => void;
+}) {
+  const arena = modo === 'arena';
+  return (
+    <div className="rejilla-tiers" aria-label={t('campeones.tabla')}>
+      {TIERS_BANDA.map((tier) => {
+        const fichas = filas.filter((f) => f.entrada?.tier === tier);
+        if (fichas.length === 0) return null;
+        return (
+          <section key={tier} className={`banda banda-${tier}`} aria-label={t('campeones.banda', { tier })}>
+            <Escudo tier={tier} />
+            <ul className="banda-fichas">
+              {fichas.map((f) => {
+                const e = f.entrada!;
+                const dato = arena && e.posicionMedia !== undefined ? formatoPosicion(e.posicionMedia) : pct(e.tasaVictoria);
+                return (
+                  <li key={`${f.campeon.id}-${e.rol ?? 'modo'}`}>
+                    <button
+                      type="button"
+                      className="ficha"
+                      data-campeon={f.campeon.id}
+                      aria-label={
+                        e.rol
+                          ? t('campeones.verBuild', { campeon: f.campeon.nombre, rol: t('rol.' + e.rol) })
+                          : t('campeones.verBuildModo', { campeon: f.campeon.nombre })
+                      }
+                      onClick={() => alAbrir({ campeon: f.campeon.id, rol: e.rol })}
+                    >
+                      <IconoDDragon tipo="campeon" id={f.campeon.id} version={version} nombre={f.campeon.nombre} tamano={44} />
+                      <span className="ficha-nombre">{f.campeon.nombre}</span>
+                      <span className="ficha-dato">
+                        {e.rol ? `${t('rol.' + e.rol)} · ` : ''}
+                        {dato}
+                      </span>
+                      {(e.datosLimitados || e.partidas < PARTIDAS_FIABLES) && (
+                        <span className="dato-limitado ficha-aviso" title={t(e.datosLimitados ? 'campeones.datosLimitados' : 'campeones.pocasPartidas')}>
+                          <TriangleAlert size={12} aria-hidden="true" />
+                        </span>
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })}
     </div>
   );
 }

@@ -89,3 +89,29 @@ button.nombre-campeon:hover { color: var(--primario-hover); }
 
 /* Selector de modo de juego (Clasificatoria, ARAM, ARAM: Caos y Arena). */
 .campeones-modos { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Vista en rejilla: bandas por tier con escudo */
+.rejilla-tiers { display: flex; flex-direction: column; gap: 10px; animation: aparecer var(--transicion-lenta) both; }
+.banda {
+  display: flex; align-items: stretch; gap: 0; border: 1px solid var(--borde); border-radius: var(--radio-g);
+  background: var(--superficie); overflow: hidden; --color-banda: var(--texto-2);
+}
+.banda-S { --color-banda: var(--oro); background: linear-gradient(90deg, rgba(200, 170, 110, 0.16), var(--superficie) 40%); }
+.banda-A { --color-banda: var(--exito); background: linear-gradient(90deg, rgba(47, 191, 113, 0.14), var(--superficie) 40%); }
+.banda-B { --color-banda: var(--primario-hover); background: linear-gradient(90deg, rgba(79, 124, 255, 0.14), var(--superficie) 40%); }
+.banda-C { --color-banda: var(--texto-2); background: linear-gradient(90deg, rgba(139, 151, 184, 0.12), var(--superficie) 40%); }
+.escudo { position: relative; display: grid; place-items: center; flex: 0 0 84px; color: var(--color-banda); border-right: 3px solid var(--color-banda); }
+.escudo svg { grid-area: 1 / 1; filter: drop-shadow(0 0 10px currentColor); }
+.escudo b { grid-area: 1 / 1; font-size: 22px; font-weight: 900; color: var(--texto); margin-top: -2px; }
+.banda-fichas { list-style: none; margin: 0; padding: 10px; display: grid; flex: 1; min-width: 0; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.ficha {
+  position: relative; display: grid; grid-template-columns: 44px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center;
+  width: 100%; padding: 6px 8px; text-align: left; font: inherit; color: var(--texto);
+  background: var(--superficie-2); border: 1px solid var(--borde-suave); border-radius: 10px; cursor: pointer;
+  transition: border-color var(--transicion), transform var(--transicion);
+}
+.ficha:hover { border-color: var(--color-banda); transform: translateY(-1px); }
+.ficha .icono-dd { grid-row: 1 / 3; border-radius: 8px; }
+.ficha-nombre { font-weight: 700; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ficha-dato { font-size: 11.5px; color: var(--texto-2); font-variant-numeric: tabular-nums; }
+.ficha-aviso { position: absolute; top: 4px; right: 6px; }

@@ -75,6 +75,7 @@ let campeones: ReturnType<typeof vi.fn>;
 let buildDe: ReturnType<typeof vi.fn>;
 
 beforeEach(() => {
+  localStorage.setItem('coachlolia.campeones.vista', 'tabla');
   campeones = vi.fn().mockResolvedValue(LISTA);
   buildDe = vi.fn().mockResolvedValue(DETALLE);
   window.coach = { campeones, buildDe } as unknown as ApiCoach;
@@ -271,5 +272,18 @@ describe('VistaCampeones: detalle', () => {
     await abrirAhri({ estado, onImportar });
     await userEvent.click(screen.getByRole('button', { name: new RegExp(t('ui.importar')) }));
     expect(onImportar).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('VistaCampeones: rejilla', () => {
+  it('muestra bandas por tier con fichas que abren la build y recuerda la vista', async () => {
+    localStorage.removeItem('coachlolia.campeones.vista');
+    render(<VistaCampeones {...props} />);
+    const banda = await screen.findAllByRole('region', { name: /Tier/ });
+    expect(banda.length).toBeGreaterThan(0);
+    expect(screen.queryByRole('table')).toBeNull();
+    await userEvent.click(screen.getByRole('tab', { name: t('campeones.vistaTabla') }));
+    expect(await screen.findByRole('table', { name: t('campeones.tabla') })).toBeTruthy();
+    expect(localStorage.getItem('coachlolia.campeones.vista')).toBe('tabla');
   });
 });
