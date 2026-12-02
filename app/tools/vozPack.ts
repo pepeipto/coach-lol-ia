@@ -30,6 +30,13 @@ const FRECUENTES = ['voz.obj', 'voz.objetivo', 'voz.dragon', 'voz.tomado', 'voz.
 /** Una plantilla con un solo hueco y como mucho estos valores se graba entera para cada valor (suena más natural). */
 export const MAX_EXPANDIR = 12;
 export const NUMEROS = Array.from({ length: 61 }, (_, i) => String(i));
+/** El minuto del primer gankeo de la ruta del jungla (entre 2 y 4) lleva un decimal: «2,5» se graba como un solo clip. */
+const minutosConDecimal = (locale: string) =>
+  Array.from({ length: 21 }, (_, i) => 20 + i)
+    .filter((d) => d % 10 !== 0)
+    .map((d) => (d / 10).toLocaleString(locale, { maximumFractionDigits: 1 }));
+/** Sin repetidos al grabar («El Heraldo» y «el Heraldo» son el mismo clip); se queda el primero. */
+const sinRepetir = (valores: string[]) => [...new Map([...valores].reverse().map((v) => [normalizarSegmento(v), v])).values()].reverse();
 const HUECO = /\{(\w+)\}/g;
 
 /** Valores de cada hueco ({objeto}, {campeon}…) y su prioridad. */
@@ -45,9 +52,16 @@ const valoresDe = (textos: Record<string, string>, prefijos: string[]) =>
  * de Data Dragon (campeones y objetos del idioma) y los números 0-60. Un hueco `{x}` sin proveedor propio toma
  * los textos `voz.x.*`, `voz.xNombre.*` y `junglaEnemiga.x.*`.
  */
-export function valoresDeHuecos(textos: Record<string, string>, ddragon: { campeones: string[]; objetos: string[] }, huecos: Iterable<string>): Valores {
+export function valoresDeHuecos(
+  textos: Record<string, string>,
+  ddragon: { campeones: string[]; objetos: string[] },
+  huecos: Iterable<string>,
+  locale = 'es',
+): Valores {
   const salida: Valores = {
-    objetivo: { valores: [...valoresDe(textos, ['voz.dragon.']), ...valoresDe(textos, ['objetivo.'])], prioridad: 2 },
+    // La voz rellena {objetivo} con `voz.nombre.*` («el dragón ancestral»); `objetivo.*` son los rótulos ya grabados.
+    objetivo: { valores: sinRepetir([...valoresDe(textos, ['objetivo.']), ...valoresDe(textos, ['voz.nombre.'])]), prioridad: 2 },
+    minuto: { valores: [...NUMEROS, ...minutosConDecimal(locale)], prioridad: 3 },
     campamento: { valores: valoresDe(textos, ['jungla.voz.']), prioridad: 2 },
     habilidad: { valores: ['Q', 'W', 'E', 'R'], prioridad: 2 },
     campeon: { valores: ddragon.campeones, prioridad: 4 },

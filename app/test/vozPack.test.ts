@@ -17,6 +17,8 @@ import {
   huecosDe,
 } from '../tools/vozPack';
 import { crearPack } from '../src/main/voz/pack';
+import { normalizarSegmento, segmentar } from '../src/main/voz/segmentos';
+import { IDIOMAS, LOCALE_INTL, textosDe } from '../src/shared/i18n';
 
 const CLAVE = 'sk_clave_de_prueba_que_no_debe_salir_1234567890';
 const TEXTOS: Record<string, string> = {
@@ -56,6 +58,25 @@ describe('segmentos del paquete pregrabado', () => {
     expect(prio('ahri')).toBe(4);
     expect(prio('filo infinito')).toBe(5);
     expect(segmentos.map((s) => s.prioridad)).toEqual([...segmentos.map((s) => s.prioridad)].sort());
+  });
+
+  // Con los textos reales: lo que la app dice con un objetivo o con el minuto del primer gankeo tiene que estar
+  // entero en el paquete; si falta un trozo, la frase sale con otra voz.
+  it.each(IDIOMAS)('%s: los objetivos y el minuto con decimales suenan con la voz pregrabada', (idioma) => {
+    const textos: Record<string, string> = { ...textosDe(idioma) };
+    const plantillas = plantillasDeVoz(textos);
+    const reales = valoresDeHuecos(textos, { campeones: ['Ahri'], objetos: ['Filo infinito'] }, huecosDe(plantillas), LOCALE_INTL[idioma]);
+    const claves = new Set(recogerSegmentos(plantillas, reales).segmentos.map((s) => s.clave));
+    const falta = (frase: string) => !segmentar(frase, (k) => claves.has(k));
+    const nombres = Object.keys(textos).filter((k) => k.startsWith('voz.nombre.')).map((k) => textos[k]!);
+    const conObjetivo = plantillas.filter(([k, v]) => k.startsWith('voz.') && v.includes('{objetivo}'));
+    expect(nombres.length).toBeGreaterThan(0);
+    expect(conObjetivo.flatMap(([, v]) => nombres.map((n) => v.replace('{objetivo}', n))).filter(falta)).toEqual([]);
+    for (let d = 20; d <= 40; d++) {
+      const minuto = (d / 10).toLocaleString(LOCALE_INTL[idioma], { maximumFractionDigits: 1 });
+      // Un solo clip: «2,5» no puede sonar como un «2» y un «5» sueltos.
+      expect(claves).toContain(normalizarSegmento(minuto));
+    }
   });
 
   it('un hueco sin valores se avisa y su plantilla no se graba', () => {

@@ -27,7 +27,7 @@ import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { pronunciar } from '../src/main/voz/pronunciacion';
-import { esIdioma, LOCALE_DDRAGON, textosDe, type Idioma } from '../src/shared/i18n';
+import { esIdioma, LOCALE_DDRAGON, LOCALE_INTL, textosDe, type Idioma } from '../src/shared/i18n';
 import type { ManifestPack } from '../src/main/voz/segmentos';
 import { escribirTar } from '../src/main/voz/tar';
 import {
@@ -255,7 +255,7 @@ export async function ejecutar(o: Opciones, dep: Dependencias): Promise<number> 
     for (const idioma of o.idiomas) {
       const textos = dep.textos(idioma);
       const plantillas = plantillasDeVoz(textos);
-      const valores = valoresDeHuecos(textos, await nombresDe(dep, idioma, version), huecosDe(plantillas));
+      const valores = valoresDeHuecos(textos, await nombresDe(dep, idioma, version), huecosDe(plantillas), LOCALE_INTL[idioma]);
       const { segmentos, sinValores } = recogerSegmentos(plantillas, valores);
       if (sinValores.length) dep.log(`  ${idioma}: huecos sin valores conocidos (esas frases usarán la voz natural): ${sinValores.join(', ')}`);
       const m = leerManifest(join(o.salida, idioma), idioma, vozId, o.modelo);
