@@ -24,7 +24,7 @@ export interface Segmento {
 }
 
 /** Prefijos de los textos que la voz dice (las plantillas que trae la app; se pueden ampliar con --prefijos). */
-export const PREFIJOS_VOZ = ['voz.', 'fase.', 'junglaEnemiga.aviso', 'junglaEnemiga.ruta.', 'junglaEnemiga.objetivo.', 'junglaEnemiga.estructura.'];
+export const PREFIJOS_VOZ = ['voz.', 'fase.', 'analisis.voz.', 'junglaEnemiga.aviso', 'junglaEnemiga.ruta.', 'junglaEnemiga.objetivo.', 'junglaEnemiga.estructura.'];
 /** Grupos de frases que suenan más a menudo: van primero si el presupuesto no da para todo. */
 const FRECUENTES = ['voz.obj', 'voz.objetivo', 'voz.dragon', 'voz.tomado', 'voz.robo', 'voz.alma', 'voz.nivel', 'voz.habilidad', 'voz.combate', 'voz.muerte', 'voz.economia', 'voz.compra', 'voz.jungla'];
 /** Una plantilla con un solo hueco y como mucho estos valores se graba entera para cada valor (suena más natural). */

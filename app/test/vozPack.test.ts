@@ -27,6 +27,7 @@ const TEXTOS: Record<string, string> = {
   'voz.dragon.oceano': 'dragón del océano',
   'voz.animo.1': 'Buen trabajo.',
   'voz.equipo.racha': 'Racha de {campeon}',
+  'analisis.voz.listo': 'Tu análisis está listo.',
   'menu.titulo': 'No es de voz',
 };
 
@@ -42,6 +43,8 @@ describe('segmentos del paquete pregrabado', () => {
     expect(claves).toContain('huracán de runaan');
     expect(claves).toContain('nivel');
     expect(claves).toContain('60');
+    // «Tu análisis está listo» no empieza por «voz.» pero la dice la voz: tiene que grabarse.
+    expect(claves).toContain('tu análisis está listo');
     expect(claves).not.toContain('no es de voz');
     expect(sinValores).toEqual([]);
     // Orden por prioridad: fijas frecuentes, resto, números, campeones, objetos.
