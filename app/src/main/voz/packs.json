@@ -1,40 +1,40 @@
 {
   "es": {
-    "archivo": "voz-pack-es-96e8857a6554.tar.gz",
-    "bytes": 53695579,
-    "sha256": "96e8857a65545dd9119e2f7630df812e6bbe5278efbaeb3ca415e867ff41196e",
+    "archivo": "voz-pack-es-1aad6dfa13d9.tar.gz",
+    "bytes": 57967310,
+    "sha256": "1aad6dfa13d994cea4723bee2b97ee7d9f9f7115e14622ecdd247c236bc231ae",
     "modelo": "eleven_flash_v2_5",
-    "fecha": "2026-11-14",
-    "segmentos": 1774
+    "fecha": "2026-10-19",
+    "segmentos": 1867
   },
   "en": {
-    "archivo": "voz-pack-en-0519e7378f38.tar.gz",
-    "bytes": 43335552,
-    "sha256": "0519e7378f38882f5c45324eed204e185d4c2b5e99c4c6e26e8bdd39bc7078a8",
+    "archivo": "voz-pack-en-33e576a99b7d.tar.gz",
+    "bytes": 43711284,
+    "sha256": "33e576a99b7d3694e32d213319e2f2a9b3c2f40e39562452baca39f55eba5e20",
     "modelo": "eleven_flash_v2_5",
     "fecha": "2026-11-10",
-    "segmentos": 1757
+    "segmentos": 1770
   },
   "pt-BR": {
-    "archivo": "voz-pack-pt-BR-831d9b017ec5.tar.gz",
-    "bytes": 51565608,
-    "sha256": "831d9b017ec5bc506759d54da006baa7e66a047973e7dd74f482c0762e9fa73a",
+    "archivo": "voz-pack-pt-BR-f526a14061af.tar.gz",
+    "bytes": 56293654,
+    "sha256": "f526a14061af9f593156af884721a707869cd408ef3a24403a6d49e606fdacb7",
     "modelo": "eleven_flash_v2_5",
     "fecha": "2026-11-10",
-    "segmentos": 1779
+    "segmentos": 1898
   },
   "fr": {
-    "archivo": "voz-pack-fr-acf8dfdf4f8f.tar.gz",
-    "bytes": 58718225,
-    "sha256": "acf8dfdf4f8fdee8e3f4838bd09348ece833343d91f5ec82bbf10d2f804bfae6",
+    "archivo": "voz-pack-fr-1cf713542a49.tar.gz",
+    "bytes": 64146119,
+    "sha256": "1cf713542a49d5e9c7a71eea27b4f0a9d46ef2218c3b544c0bc7ac9f344d714e",
     "modelo": "eleven_flash_v2_5",
     "fecha": "2026-11-10",
-    "segmentos": 1779
+    "segmentos": 1895
   },
   "de": {
-    "archivo": "voz-pack-de-982a6326ae7d.tar.gz",
-    "bytes": 54238409,
-    "sha256": "982a6326ae7db2294ae1d2bf04c9cb91d735d1b42e73aa8744902a0cef4be771",
+    "archivo": "voz-pack-de-9786cdb63177.tar.gz",
+    "bytes": 54217398,
+    "sha256": "9786cdb6317714004b7304f819dcf7836845265678b93216cdf3d61bf917f697",
     "modelo": "eleven_flash_v2_5",
     "fecha": "2026-11-10",
     "segmentos": 1760
