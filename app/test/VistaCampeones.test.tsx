@@ -114,7 +114,7 @@ describe('VistaCampeones: lista', () => {
   it('pide la lista de clasificatoria y muestra el parche', async () => {
     await montar();
     expect(campeones).toHaveBeenCalledWith({ modo: 'clasificatoria' });
-    expect(screen.getByText(t('estado.parche', { parche: '15.20' }))).toBeTruthy();
+    expect(screen.getByText(t('estado.parche', { parche: '25.20' }))).toBeTruthy();
   });
 
   it('todos los campeones aparecen; los que no tienen datos, en gris con «Sin datos todavía»', async () => {
@@ -200,7 +200,7 @@ describe('VistaCampeones: lista', () => {
   it('con la lista guardada sin conexión lo indica', async () => {
     campeones.mockResolvedValueOnce({ ...LISTA, resultado: { ...LISTA.resultado, estado: 'sin_conexion' } });
     await montar();
-    expect(screen.getByText(t('estado.sinConexion', { parche: '15.20' }))).toBeTruthy();
+    expect(screen.getByText(t('estado.sinConexion', { parche: '25.20' }))).toBeTruthy();
   });
 });
 

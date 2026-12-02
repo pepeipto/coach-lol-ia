@@ -120,6 +120,7 @@ export const AJUSTES_POR_DEFECTO: Ajustes = {
   teclaAumentos: 'Alt+Shift+A',
   teclasReliquias: {},
   junglaEnemiga: { avisos: true, ruta: false, borde: true },
+  junglaAuto: { activa: false, inicio: 'azul' },
   idioma: IDIOMA_POR_DEFECTO,
   avisosEmergentesMigrados: true,
   tema: TEMA_POR_DEFECTO,
@@ -255,6 +256,15 @@ function normalizarJunglaEnemiga(crudo: unknown): Ajustes['junglaEnemiga'] {
   };
 }
 
+function normalizarJunglaAuto(crudo: unknown): NonNullable<Ajustes['junglaAuto']> {
+  const d = AJUSTES_POR_DEFECTO.junglaAuto!;
+  if (!esObj(crudo)) return { ...d };
+  return {
+    activa: typeof crudo.activa === 'boolean' ? crudo.activa : d.activa,
+    inicio: crudo.inicio === 'rojo' || crudo.inicio === 'azul' ? crudo.inicio : d.inicio,
+  };
+}
+
 /**
  * Mezcla un valor desconocido con los ajustes por defecto; los campos con tipo incorrecto vuelven al valor por defecto.
  * `idiomaSistema` es el idioma por defecto (el del sistema, ver `idiomaDeSistema`): sin el campo `idioma` (instalación
@@ -301,6 +311,7 @@ export function normalizarAjustes(crudo: unknown, idiomaSistema: Idioma = IDIOMA
     teclaAumentos: typeof c.teclaAumentos === 'string' ? c.teclaAumentos.trim() : d.teclaAumentos,
     teclasReliquias: normalizarTeclasReliquias(c.teclasReliquias),
     junglaEnemiga: normalizarJunglaEnemiga(c.junglaEnemiga),
+    junglaAuto: normalizarJunglaAuto(c.junglaAuto),
     idioma: esIdioma(c.idioma) ? c.idioma : idiomaSistema,
     avisosEmergentesMigrados: true,
     // Migración 3.0.1: sin `tema` (o con uno desconocido), el clásico.

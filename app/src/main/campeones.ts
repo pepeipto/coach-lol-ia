@@ -1,10 +1,11 @@
 import { idiomaActual, localeActual } from '../shared/i18n';
 import { mismoCampeon } from '../shared/campeones';
 import { MODO_POR_DEFECTO, MODOS_JUEGO, ROLES, tieneRoles, type ModoJuego, type Rol } from '@coach/shared';
-import type { CampeonDDragon, RespuestaBuildDe, RespuestaCampeones, RespuestaConsejosEnfrentamiento, RespuestaCounters, RespuestaFichaCampeon, RespuestaSinergias } from '../shared/tiposApp';
+import type { AumentoLista, CampeonDDragon, RespuestaAumentos, RespuestaBuildDe, RespuestaCampeones, RespuestaConsejosEnfrentamiento, RespuestaCounters, RespuestaFichaCampeon, RespuestaSinergias } from '../shared/tiposApp';
 import { countersVista, indiceCampeones, sinergiasVista } from './builds/counters';
 import type { crearClienteBuilds } from './builds/clienteBuilds';
 import { recursosDe } from './builds/recursos';
+import { AUMENTOS_CAOS, tierList } from './consejos/aumentosCaos';
 import type { Aumentos } from './datos/aumentos';
 import type { DatosEstaticos } from './datos/estaticos';
 import { registrar } from './log';
@@ -41,6 +42,7 @@ function listaDDragon(datos: DatosEstaticos): CampeonDDragon[] {
  * - 'coach:campeones' (filtro?): todos los campeones de Data Dragon y la lista con tiers del servidor.
  * - 'coach:build-de' (campeon, rol, modo?): la build de cualquier campeón y rol (o solo campeón fuera de
  *   clasificatoria, con rol null), con sus nombres e iconos.
+ * - 'coach:aumentos' (campeon?): aumentos de ARAM: Caos con su nombre; con un campeón, su encaje (tier) con él.
  * - 'coach:counters' (campeon, rol): 3.9, enfrentamientos de línea del campeón en ese rol (clasificatoria).
  * - 'coach:sinergias' (campeon, rol): 3.9.1, mejores compañeros de equipo del campeón en ese rol (clasificatoria).
  * - 'coach:ficha-campeon' (campeon): ficha del campeón (claves, fortalezas, debilidades, parecidos y daño) en el
@@ -76,6 +78,30 @@ export function registrarIpcCampeones(
     if (!d) return { ok: false, error: 'datos' };
     const resultado = await o.builds().obtenerCampeones(modo);
     return { ok: true, modo, version: d.version, campeones: listaDDragon(d), resultado };
+  });
+
+  // Página «Aumentos»: el listado completo de ARAM: Caos; con un campeón, el tier de encaje con él (nunca victorias).
+  ipc.handle('coach:aumentos', async (e, campeon): Promise<RespuestaAumentos> => {
+    if (!o.esPrincipal(e.sender)) throw new Error('Remitente no permitido');
+    if (campeon !== undefined && campeon !== null && (typeof campeon !== 'string' || !REGEX_ID_CAMPEON.test(campeon))) throw new Error('Argumentos no válidos');
+    const d = await datos();
+    if (!d) return { ok: false };
+    const nombres = await (o.cargarAumentos?.() ?? Promise.resolve(new Map() as Aumentos)).catch(() => new Map() as Aumentos);
+    const elegido = campeon ? [...d.campeones.values()].find((c) => c.id.toLowerCase() === campeon.toLowerCase()) : undefined;
+    const conNombre = AUMENTOS_CAOS.filter((a) => nombres.has(a.id));
+    const tiers = elegido ? tierList(elegido.perfil ?? null, conNombre) : null;
+    const aumentos: AumentoLista[] = conNombre
+      .map((a) => ({
+        id: a.id,
+        nombre: nombres.get(a.id)!.nombre,
+        icono: nombres.get(a.id)!.icono,
+        rareza: a.rareza === 'prismatico' || a.rareza === 'oro' ? a.rareza : ('plata' as const),
+        etiquetas: a.etiquetas,
+        familia: a.familia,
+        ...(tiers?.get(a.id) ? { tier: tiers.get(a.id)!.tier } : {}),
+      }))
+      .sort((x, y) => x.nombre.localeCompare(y.nombre, localeActual()));
+    return { ok: true, aumentos, campeones: listaDDragon(d), campeon: elegido?.id ?? null };
   });
 
   ipc.handle('coach:counters', async (e, campeon, rol): Promise<RespuestaCounters> => {

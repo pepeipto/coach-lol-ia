@@ -613,6 +613,38 @@ export function VistaOverlay({ plan, alVerPremium }: { plan: Plan | null; alVerP
           )}
         </Tarjeta>
 
+        <Tarjeta titulo={t('junglaAuto.titulo')} icono={<Trees size={15} />} className="tarjeta-jungla-auto">
+          {ajustes ? (
+            <>
+              <p className="texto-secundario">{t('junglaAuto.desc')}</p>
+              <div className="lista-interruptores">
+                <Interruptor
+                  etiqueta={t('junglaAuto.activa')}
+                  descripcion={t('junglaAuto.activaDesc')}
+                  marcado={ajustes.junglaAuto?.activa ?? false}
+                  alCambiar={(activa) => cambiar({ ...ajustes, junglaAuto: { inicio: 'azul', ...ajustes.junglaAuto, activa } })}
+                />
+              </div>
+              {ajustes.junglaAuto?.activa && (
+                <>
+                  <p className="vo-subtitulo">{t('junglaAuto.inicio')}</p>
+                  <Pestanas
+                    etiqueta={t('junglaAuto.inicio')}
+                    activa={ajustes.junglaAuto.inicio}
+                    alCambiar={(inicio) => cambiar({ ...ajustes, junglaAuto: { ...ajustes.junglaAuto!, inicio: inicio === 'rojo' ? 'rojo' : 'azul' } })}
+                    opciones={[
+                      { id: 'azul', texto: t('junglaAuto.inicioAzul') },
+                      { id: 'rojo', texto: t('junglaAuto.inicioRojo') },
+                    ]}
+                  />
+                </>
+              )}
+            </>
+          ) : (
+            <Esqueleto alto={38} />
+          )}
+        </Tarjeta>
+
         <Tarjeta titulo={t('overlay.config.emergentes')} icono={<Bell size={15} />} className="tarjeta-avisos">
           <p className="texto-secundario">{t('overlay.config.emergentesDesc')}</p>
           {ajustes ? (

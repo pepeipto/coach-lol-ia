@@ -105,6 +105,15 @@ describe('ordenarFilas', () => {
     expect(asc.at(-1)).toBe('Nunu');
   });
 
+  it('en el orden por tier, con pocas partidas el campeón va al final de su tier', () => {
+    const lista = [e('Ahri', 'MIDDLE', 'S', 0.6, 0.01, 46), e('Kaisa', 'BOTTOM', 'S', 0.52, 0.2, 5000), e('Nunu', 'JUNGLE', 'A', 0.55, 0.1, 3000)];
+    expect(nombres(ordenarFilas(construirFilas(DD, lista), { clave: 'tier', direccion: 'desc' })).slice(0, 3)).toEqual([
+      'Kaisa-BOTTOM',
+      'Ahri-MIDDLE',
+      'Nunu-JUNGLE',
+    ]);
+  });
+
   it('por victorias, uso y partidas', () => {
     expect(nombres(ordenarFilas(filas, { clave: 'tasaVictoria', direccion: 'desc' }))[0]).toBe('Fiddlesticks-JUNGLE');
     expect(nombres(ordenarFilas(filas, { clave: 'uso', direccion: 'desc' }))[0]).toBe('Kaisa-BOTTOM');

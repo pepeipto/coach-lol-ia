@@ -20,6 +20,9 @@ export interface Orden {
   direccion: 'asc' | 'desc';
 }
 
+/** Con menos partidas que esto, el tier es poco fiable: en el orden por tier va al final de su grupo y lleva aviso. */
+export const PARTIDAS_FIABLES = 100;
+
 export const ORDEN_POR_DEFECTO: Orden = { clave: 'tier', direccion: 'desc' };
 
 /**
@@ -83,7 +86,8 @@ const porNombre = (a: Fila, b: Fila) => a.campeon.nombre.localeCompare(b.campeon
 function valor(e: EntradaCampeon, clave: Exclude<ClaveOrden, 'nombre'>): number {
   if (clave === 'tier') {
     const desempate = e.posicionMedia !== undefined ? (8 - e.posicionMedia) / 8 : e.tasaVictoria;
-    return (TIERS.length - TIERS.indexOf(e.tier)) * 10 + desempate;
+    const fiable = e.partidas >= PARTIDAS_FIABLES ? 5 : 0;
+    return (TIERS.length - TIERS.indexOf(e.tier)) * 10 + fiable + desempate;
   }
   if (clave === 'posicionMedia') return -(e.posicionMedia ?? 8);
   if (clave === 'top4') return e.top4 ?? 0;

@@ -277,6 +277,26 @@ describe('orquestador de la partida', () => {
       expect(overlay.enviarJungla).toHaveBeenCalledTimes(2);
     });
 
+    it('con la ruta automática, una ráfaga de monstruos marca sola el siguiente campamento de la ruta (y apagada no)', async () => {
+      const auto = (activa: boolean) => ({ ...conJungla(true), junglaAuto: { activa, inicio: 'azul' as const } });
+      for (const activa of [true, false]) {
+        const { p, conector, overlay } = montar({ ajustes: auto(activa) });
+        await p.fase('InProgress');
+        let envios = 0;
+        const emitir = async (tiempo: number, cs: number) => {
+          conector.emit('estado', { ...estadoPartida(tiempo), cs });
+          envios++;
+          await vi.waitFor(() => expect(overlay.enviarJungla).toHaveBeenCalledTimes(envios));
+        };
+        await emitir(100, 0);
+        await emitir(101, 1);
+        await emitir(102, 3);
+        for (let s = 103; s <= 107; s++) await emitir(s, 3);
+        const ultima: EstadoJungla = overlay.enviarJungla.mock.calls.at(-1)![0];
+        expect(campamento(ultima, 'azul').marcado).toBe(activa);
+      }
+    });
+
     it('apagado (por defecto) no envía nada y no se puede marcar', async () => {
       const { p, conector, overlay } = montar();
       await p.fase('InProgress');
