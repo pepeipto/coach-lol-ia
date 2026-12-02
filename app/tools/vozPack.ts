@@ -4,6 +4,7 @@
  * cómo se revisa la voz de ElevenLabs y cómo se traducen sus errores. Sin red ni disco: se prueba sola.
  */
 import { createHash } from 'node:crypto';
+import { limpiarEspacios } from '../src/main/consejos/variantes';
 import { normalizarSegmento } from '../src/main/voz/segmentos';
 
 export type Prioridad = 1 | 2 | 3 | 4 | 5;
@@ -40,7 +41,7 @@ const sinRepetir = (valores: string[]) => [...new Map([...valores].reverse().map
 const HUECO = /\{(\w+)\}/g;
 
 /** Valores de cada hueco ({objeto}, {campeon}…) y su prioridad. */
-export type Valores = Record<string, { valores: string[]; prioridad: Prioridad }>;
+export type Valores = Record<string, { valores: string[]; prioridad: Prioridad; dichos?: string[] }>;
 
 const valoresDe = (textos: Record<string, string>, prefijos: string[]) =>
   Object.entries(textos)
@@ -60,7 +61,7 @@ export function valoresDeHuecos(
 ): Valores {
   const salida: Valores = {
     // La voz rellena {objetivo} con `voz.nombre.*` («el dragón ancestral»); `objetivo.*` son los rótulos ya grabados.
-    objetivo: { valores: sinRepetir([...valoresDe(textos, ['objetivo.']), ...valoresDe(textos, ['voz.nombre.'])]), prioridad: 2 },
+    objetivo: { valores: sinRepetir([...valoresDe(textos, ['objetivo.']), ...valoresDe(textos, ['voz.nombre.'])]), prioridad: 2, dichos: valoresDe(textos, ['voz.nombre.']) },
     minuto: { valores: [...NUMEROS, ...minutosConDecimal(locale)], prioridad: 3 },
     campamento: { valores: valoresDe(textos, ['jungla.voz.']), prioridad: 2 },
     habilidad: { valores: ['Q', 'W', 'E', 'R'], prioridad: 2 },
@@ -124,7 +125,13 @@ export function recogerSegmentos(plantillas: [string, string][], valores: Valore
     for (const h of faltan) sinValores.add(h);
     if (faltan.length) continue;
     if (huecos.length === 1 && valores[huecos[0]!]!.valores.length <= MAX_EXPANDIR) {
-      for (const valor of valores[huecos[0]!]!.valores) añadir(v.replace(HUECO, valor), p);
+      const { valores: todos, dichos = [] } = valores[huecos[0]!]!;
+      const trasDe = /\bde \{/i.test(v);
+      for (const valor of todos) {
+        // «antes de {objetivo}»: con el nombre tal como lo dice la voz («el Barón», no el rótulo «El Barón»), para que se contraiga en «del».
+        const dicho = trasDe ? dichos.find((d) => d.startsWith('el ') && normalizarSegmento(d) === normalizarSegmento(valor)) : undefined;
+        añadir(limpiarEspacios(v.replace(HUECO, dicho ?? valor)), p);
+      }
       continue;
     }
     for (const parte of v.split(HUECO).filter((_, i) => i % 2 === 0)) añadir(parte, p);

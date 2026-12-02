@@ -16,6 +16,7 @@ import {
   plantillasDeVoz,
   huecosDe,
 } from '../tools/vozPack';
+import { limpiarEspacios } from '../src/main/consejos/variantes';
 import { crearPack } from '../src/main/voz/pack';
 import { normalizarSegmento, segmentar } from '../src/main/voz/segmentos';
 import { IDIOMAS, LOCALE_INTL, textosDe } from '../src/shared/i18n';
@@ -71,7 +72,10 @@ describe('segmentos del paquete pregrabado', () => {
     const nombres = Object.keys(textos).filter((k) => k.startsWith('voz.nombre.')).map((k) => textos[k]!);
     const conObjetivo = plantillas.filter(([k, v]) => k.startsWith('voz.') && v.includes('{objetivo}'));
     expect(nombres.length).toBeGreaterThan(0);
-    expect(conObjetivo.flatMap(([, v]) => nombres.map((n) => v.replace('{objetivo}', n))).filter(falta)).toEqual([]);
+    const dichas = conObjetivo.flatMap(([, v]) => nombres.map((n) => limpiarEspacios(v.replace('{objetivo}', n))));
+    expect(dichas.filter(falta)).toEqual([]);
+    // «antes de el Barón» se dice «antes del Barón», y así se graba.
+    expect(dichas.filter((f) => /\bde el /i.test(f))).toEqual([]);
     for (let d = 20; d <= 40; d++) {
       const minuto = (d / 10).toLocaleString(LOCALE_INTL[idioma], { maximumFractionDigits: 1 });
       // Un solo clip: «2,5» no puede sonar como un «2» y un «5» sueltos.
