@@ -321,6 +321,7 @@
   "campeones.ordenar": "Sortieren nach {columna}",
   "campeones.tier": "Tier {tier}",
   "campeones.datosLimitados": "Wenige Daten: weniger als 30 Spiele",
+  "campeones.pocasPartidas": "Wenige Spiele: der Tier ist wenig verlässlich",
   "campeones.sinDatos": "Noch keine Daten",
   "campeones.sinDatosRol": "In dieser Rolle noch keine Daten",
   "campeones.resultados": "{n} Ergebnisse",

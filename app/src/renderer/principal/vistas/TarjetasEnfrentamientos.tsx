@@ -2,6 +2,7 @@ import type { Rol } from '@coach/shared';
 import { ArrowDownUp, Ban, Check, Crosshair, Download, KeyRound, LoaderCircle, Star, Swords, ThumbsUp, UserX, Users } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { localeActual, t } from '../../../shared/i18n';
+import { parcheVisible } from '../../../shared/parche';
 import type { ConsejosCruceVista, CountersVista, EstadoEnfrentamientos, HistorialRivalMalo, IdeaBaneoVista, IdeasBaneoVista, IdeasEleccionVista, LineaEnfrentamientoVista, MainsEleccionVista, LineaSinergiaVista, ResultadoImportar, SinergiasVista } from '../../../shared/tiposApp';
 import { Aviso, Boton, clases, Tarjeta } from '../../comun/componentes';
 import { IconoDDragon } from '../../comun/IconoDDragon';
@@ -165,7 +166,7 @@ export function TarjetaEnfrentamientos({
       titulo={t('enfrentamientos.titulo')}
       icono={<Swords size={15} />}
       className="tarjeta-enfrentamientos"
-      extra={<span className="texto-secundario">{t('enfrentamientos.base', { partidas: counters.partidas, parche: counters.parche })}</span>}
+      extra={<span className="texto-secundario">{t('enfrentamientos.base', { partidas: counters.partidas, parche: parcheVisible(counters.parche) })}</span>}
     >
       {verTodos ? (
         <ListaCompleta todos={counters.todos} version={version} malos={malos} />
@@ -541,7 +542,7 @@ export function TarjetaSinergias({ sinergias, version }: { sinergias: SinergiasV
       titulo={t('sinergias.titulo')}
       icono={<Users size={15} />}
       className="tarjeta-sinergias"
-      extra={<span className="texto-secundario">{t('estado.parche', { parche: sinergias.parche })}</span>}
+      extra={<span className="texto-secundario">{t('estado.parche', { parche: parcheVisible(sinergias.parche) })}</span>}
     >
       <div className="sinergias-roles">
         {sinergias.porRol.map((g) => (

@@ -321,6 +321,7 @@
   "campeones.ordenar": "Trier par {columna}",
   "campeones.tier": "Tier {tier}",
   "campeones.datosLimitados": "Données limitées : moins de 30 parties",
+  "campeones.pocasPartidas": "Peu de parties : le tier est peu fiable",
   "campeones.sinDatos": "Pas encore de données",
   "campeones.sinDatosRol": "Pas encore de données pour ce rôle",
   "campeones.resultados": "{n} résultats",

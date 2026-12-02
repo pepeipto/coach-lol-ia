@@ -321,6 +321,7 @@
   "campeones.ordenar": "Ordenar por {columna}",
   "campeones.tier": "Tier {tier}",
   "campeones.datosLimitados": "Dados limitados: menos de 30 partidas",
+  "campeones.pocasPartidas": "Poucas partidas: o tier é pouco confiável",
   "campeones.sinDatos": "Ainda sem dados",
   "campeones.sinDatosRol": "Ainda sem dados nesta rota",
   "campeones.resultados": "{n} resultados",

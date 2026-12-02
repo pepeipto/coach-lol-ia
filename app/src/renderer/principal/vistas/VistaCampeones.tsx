@@ -2,6 +2,7 @@ import { MODO_POR_DEFECTO, MODOS_JUEGO, ROLES, tieneRoles, type ModoJuego, type 
 import { ArrowDown, ArrowUp, ChevronsUpDown, RotateCw, Search, ServerCrash, TriangleAlert, WifiOff, CalendarClock } from 'lucide-react';
 import { memo, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { t } from '../../../shared/i18n';
+import { parcheVisible } from '../../../shared/parche';
 import type { EstadoPrincipal, RespuestaCampeones } from '../../../shared/tiposApp';
 import { Aviso, Boton, Esqueleto, Insignia, Pestanas, clases } from '../../comun/componentes';
 import { IconoDDragon } from '../../comun/IconoDDragon';
@@ -16,6 +17,7 @@ import {
   filtrarFilas,
   ordenarFilas,
   ORDEN_POR_DEFECTO,
+  PARTIDAS_FIABLES,
   siguienteOrden,
   type ClaveOrden,
   type Fila,
@@ -166,7 +168,7 @@ export function VistaCampeones({ estado, importacion, onImportar, onCambiarOpcio
 
   let insignia = null;
   if (lista && lista.resultado.estado !== 'no_disponible' && lista.resultado.lista.parche) {
-    const { parche } = lista.resultado.lista;
+    const parche = parcheVisible(lista.resultado.lista.parche);
     insignia =
       lista.resultado.estado === 'sin_conexion' ? (
         <Insignia tono="aviso" icono={<WifiOff size={13} />}>
@@ -387,8 +389,8 @@ const FilaCampeon = memo(function FilaCampeon({
           >
             {campeon.nombre}
           </button>
-          {entrada.datosLimitados && (
-            <span className="dato-limitado" title={t('campeones.datosLimitados')}>
+          {(entrada.datosLimitados || entrada.partidas < PARTIDAS_FIABLES) && (
+            <span className="dato-limitado" title={t(entrada.datosLimitados ? 'campeones.datosLimitados' : 'campeones.pocasPartidas')}>
               <TriangleAlert size={13} aria-hidden="true" />
             </span>
           )}

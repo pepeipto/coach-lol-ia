@@ -321,6 +321,7 @@
   "campeones.ordenar": "Sort by {columna}",
   "campeones.tier": "Tier {tier}",
   "campeones.datosLimitados": "Limited data: fewer than 30 games",
+  "campeones.pocasPartidas": "Few games: the tier is not very reliable",
   "campeones.sinDatos": "No data yet",
   "campeones.sinDatosRol": "No data yet in this role",
   "campeones.resultados": "{n} results",

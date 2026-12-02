@@ -321,6 +321,7 @@
   "campeones.ordenar": "Ordenar por {columna}",
   "campeones.tier": "Tier {tier}",
   "campeones.datosLimitados": "Datos limitados: menos de 30 partidas",
+  "campeones.pocasPartidas": "Pocas partidas: el tier es poco fiable",
   "campeones.sinDatos": "Sin datos todavía",
   "campeones.sinDatosRol": "Sin datos todavía en este rol",
   "campeones.resultados": "{n} resultados",

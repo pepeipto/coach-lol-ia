@@ -1,6 +1,7 @@
 import { Crown, Hexagon, Keyboard, LoaderCircle, Package, Pin, PinOff, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { t } from '../../../shared/i18n';
+import { parcheVisible } from '../../../shared/parche';
 import type { CompTftVista, ElementoTftVista, ObjetosCampeonTftVista, RespuestaTft } from '../../../shared/tiposApp';
 import { alternarEnChuleta, MAX_CHULETA_TFT, type CompChuletaTft } from '../../../shared/tftChuleta';
 import { textoAcelerador } from '../../../shared/teclas';
@@ -201,7 +202,7 @@ function PanelObjetos({ unidad, alCerrar }: { unidad: ElementoTftVista; alCerrar
 function TarjetaChuleta({ elegidas, nombres, tecla, alQuitar }: { elegidas: readonly CompChuletaTft[]; nombres: readonly CompTftVista[]; tecla: string; alQuitar: (id: string) => void }) {
   const nombreDe = (c: CompChuletaTft) => {
     const vista = nombres.find((x) => x.id === c.id);
-    return vista ? vista.rasgos.map((r) => r.nombre).join(' + ') : t('tft.chuleta.anterior', { parche: c.parche ?? '?' });
+    return vista ? vista.rasgos.map((r) => r.nombre).join(' + ') : t('tft.chuleta.anterior', { parche: parcheVisible(c.parche ?? '?') });
   };
   return (
     <Tarjeta titulo={t('tft.chuleta.titulo')} icono={<Keyboard size={15} />} className="tft-chuleta">
@@ -281,7 +282,7 @@ export function VistaTft() {
       )}
       {typeof estado === 'object' && estado.ok && (
         <>
-          <p className="tft-resumen texto-secundario">{t('tft.resumen', { parche: estado.parche, n: estado.partidas })}</p>
+          <p className="tft-resumen texto-secundario">{t('tft.resumen', { parche: parcheVisible(estado.parche), n: estado.partidas })}</p>
           {ajustes && <TarjetaChuleta elegidas={chuleta} nombres={estado.comps} tecla={ajustes.teclaOverlay} alQuitar={(id) => cambiar({ ...ajustes, tftChuleta: chuleta.filter((c) => c.id !== id) })} />}
           {abierta && <PanelObjetos unidad={abierta} alCerrar={() => setAbierta(null)} />}
           {(['S', 'A', 'B', 'C'] as const).map((tier) => {
