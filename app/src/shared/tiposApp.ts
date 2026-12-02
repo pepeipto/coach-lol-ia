@@ -42,6 +42,11 @@ export interface Ajustes {
    * (encendido por defecto; ver consejos/peligroGank.ts).
    */
   junglaEnemiga: { avisos: boolean; ruta: boolean; borde: boolean };
+  /**
+   * Jungla con ruta automática (experimental): con ella el widget de la jungla marca solo el siguiente campamento de tu
+   * ruta cuando el marcador de monstruos indica que acabas uno. Apagada por defecto; `inicio` es el campamento con el que empiezas.
+   */
+  junglaAuto?: { activa: boolean; inicio: 'azul' | 'rojo' };
   /** Idioma de la app (Fase 3). Sin él (ajustes anteriores), el del sistema si es uno de los nuestros; si no, español. */
   idioma: import('./i18n').Idioma;
   /**

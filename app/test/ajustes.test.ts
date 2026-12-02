@@ -17,6 +17,12 @@ describe('ajustes', () => {
     expect(AJUSTES_POR_DEFECTO.teclaOverlay).toBe('CommandOrControl+Shift+O');
     expect(AJUSTES_POR_DEFECTO.posicionOverlay).toBeNull();
   });
+  it('jungla automática: apagada por defecto y normalizada', () => {
+    expect(AJUSTES_POR_DEFECTO.junglaAuto).toEqual({ activa: false, inicio: 'azul' });
+    expect(normalizarAjustes({ junglaAuto: { activa: true, inicio: 'rojo' } }).junglaAuto).toEqual({ activa: true, inicio: 'rojo' });
+    expect(normalizarAjustes({ junglaAuto: { activa: 'sí', inicio: 'verde' } }).junglaAuto).toEqual({ activa: false, inicio: 'azul' });
+    expect(normalizarAjustes({}).junglaAuto).toEqual({ activa: false, inicio: 'azul' });
+  });
   it('archivo ausente → por defecto', () => {
     expect(cargarAjustes(join(dir(), 'no.json'))).toEqual(AJUSTES_POR_DEFECTO);
   });
