@@ -11,6 +11,17 @@ export interface EntradaNovedades {
 
 export const NOVEDADES: EntradaNovedades[] = [
   {
+    version: '3.24.0',
+    fecha: '2026-12-02',
+    puntos: [
+      'Voz: la voz de más calidad del coach queda completa en los 5 idiomas, con los objetivos, el minuto de la ruta y el aviso de «Tu análisis está listo».',
+      'El parche se muestra con el número que ve el jugador (26.x) y avisa cuando un tier tiene pocas partidas y es poco fiable.',
+      'Nueva página «Aumentos» de ARAM: Caos, con buscador, rarezas, etiquetas y tier de encaje con tu campeón.',
+      'Jungla automática (experimental, viene apagada): marca sola el siguiente campamento de tu ruta al detectar que has limpiado uno.',
+      'Mejoras hechas en colaboración con IA.',
+    ],
+  },
+  {
     version: '3.23.3',
     fecha: '2026-11-29',
     puntos: [

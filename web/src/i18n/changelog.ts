@@ -4,6 +4,13 @@ import type { Idioma } from './idiomas.ts';
 
 export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>> = {
   en: {
+    '3.24.0': [
+      "Voice: the coach's higher-quality voice is now complete in all 5 languages, including objectives, the route minute and the “Your analysis is ready” notice.",
+      "The patch now shows the number players see (26.x) and warns when a tier has few games and is unreliable.",
+      "New “Augments” page for ARAM: Chaos, with search, rarities, tags and a fit tier with your champion.",
+      "Automatic jungle (experimental, off by default): it marks the next camp of your route on its own when it detects you cleared one.",
+      "Improvements made in collaboration with AI.",
+    ],
     '3.23.3': [
       "Enemy jungler: kill and objective warnings now say who really did it; if the jungler dies, it no longer says they got the kill.",
       "Overlay: the style picker shows a real preview, what changes and who each style is best for.",
@@ -173,6 +180,13 @@ export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>>
     ],
   },
   'pt-br': {
+    '3.24.0': [
+      "Voz: a voz de mais qualidade do coach fica completa nos 5 idiomas, com os objetivos, o minuto da rota e o aviso «Sua análise está pronta».",
+      "O patch aparece com o número que o jogador vê (26.x) e avisa quando um tier tem poucas partidas e é pouco confiável.",
+      "Nova página «Aumentos» do ARAM: Caos, com busca, raridades, etiquetas e tier de encaixe com seu campeão.",
+      "Selva automática (experimental, vem desligada): marca sozinha o próximo acampamento da sua rota ao detectar que você limpou um.",
+      "Melhorias feitas em colaboração com IA.",
+    ],
     '3.23.3': [
       "Caçador inimigo: os avisos de abate e de objetivos agora dizem quem realmente fez; se o caçador morre, não diz mais que ele levou o abate.",
       "Overlay: o seletor de estilos mostra uma prévia real, o que muda e para quem cada estilo é ideal.",
@@ -342,6 +356,13 @@ export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>>
     ],
   },
   fr: {
+    '3.24.0': [
+      "Voix : la voix de meilleure qualité du coach est complète dans les 5 langues, avec les objectifs, la minute de la route et l'avis « Ton analyse est prête ».",
+      "Le patch s'affiche avec le numéro que voit le joueur (26.x) et prévient quand un tier a peu de parties et n'est pas fiable.",
+      "Nouvelle page « Augments » d'ARAM : Chaos, avec recherche, raretés, étiquettes et tier d'adéquation avec ton champion.",
+      "Jungle automatique (expérimentale, désactivée par défaut) : elle marque seule le camp suivant de ta route quand elle détecte que tu en as nettoyé un.",
+      "Améliorations réalisées en collaboration avec l'IA.",
+    ],
     '3.23.3': [
       "Jungler ennemi : les alertes de kill et d'objectifs disent maintenant qui l'a vraiment fait ; si le jungler meurt, elles ne disent plus qu'il a pris le kill.",
       "Overlay : le sélecteur de styles montre un vrai aperçu, ce qui change et pour qui chaque style est idéal.",
@@ -511,6 +532,13 @@ export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>>
     ],
   },
   de: {
+    '3.24.0': [
+      "Stimme: Die hochwertigere Stimme des Coachs ist jetzt in allen 5 Sprachen vollständig, mit Objectives, der Routenminute und dem Hinweis „Deine Analyse ist fertig“.",
+      "Der Patch wird mit der Nummer angezeigt, die Spieler sehen (26.x), und warnt, wenn ein Tier wenige Spiele hat und unzuverlässig ist.",
+      "Neue Seite „Augments“ für ARAM: Chaos, mit Suche, Seltenheiten, Tags und Passungs-Tier zu deinem Champion.",
+      "Automatischer Dschungel (experimentell, standardmäßig aus): markiert selbst das nächste Camp deiner Route, wenn er erkennt, dass du eines geräumt hast.",
+      "Verbesserungen in Zusammenarbeit mit KI.",
+    ],
     '3.23.3': [
       "Gegnerischer Jungler: Kill- und Objective-Warnungen sagen jetzt, wer es wirklich war; stirbt der Jungler, heißt es nicht mehr, er habe den Kill geholt.",
       "Overlay: Die Stilauswahl zeigt eine echte Vorschau, was sich ändert und für wen jeder Stil ideal ist.",
