@@ -65,6 +65,7 @@ const api: ApiCoach = {
   abrirWeb: (ruta) => ipcRenderer.invoke('coach:abrir-web', ruta),
   asistente: (mensajes) => ipcRenderer.invoke('coach:asistente', mensajes),
   campeones: (filtro) => ipcRenderer.invoke('coach:campeones', filtro),
+  aumentos: (campeon) => ipcRenderer.invoke('coach:aumentos', campeon),
   buildDe: (campeon, rol, modo) => ipcRenderer.invoke('coach:build-de', campeon, rol, modo),
   counters: (campeon, rol) => ipcRenderer.invoke('coach:counters', campeon, rol),
   sinergias: (campeon, rol) => ipcRenderer.invoke('coach:sinergias', campeon, rol),

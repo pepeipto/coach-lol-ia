@@ -11,6 +11,7 @@ import './vistas/bienvenida.css';
 import './vistas/analisis.css';
 import './vistas/parche.css';
 import './vistas/tft.css';
+import './vistas/aumentos.css';
 import '../overlay/panel.css';
 import './tema.css';
 import './temas.css';

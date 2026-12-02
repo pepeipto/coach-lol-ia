@@ -331,6 +331,21 @@ export interface AumentoPanel {
   icono: string | null;
   tier: TierAumento;
 }
+/** Un aumento de la página «Aumentos» (ARAM: Caos): lo que hace por etiquetas y, con un campeón elegido, su encaje. */
+export interface AumentoLista {
+  id: number;
+  nombre: string;
+  icono: string | null;
+  rareza: 'prismatico' | 'oro' | 'plata';
+  /** Etiquetas de lo que hace (`ap`, `tanque`, `curacion`…; ver ETIQUETAS en main/datos/etiquetasAumentos.ts). */
+  etiquetas: string[];
+  /** Familia de aumentos que se combinan (`pan`, `almas`…); null si no tiene. */
+  familia: string | null;
+  /** Solo con un campeón elegido: encaje con él (nunca % de victorias, política de Riot). */
+  tier?: TierAumento;
+}
+/** 'coach:aumentos': todos los aumentos de ARAM: Caos con nombre en el idioma de la app, y los campeones para elegir. */
+export type RespuestaAumentos = { ok: true; aumentos: AumentoLista[]; campeones: CampeonDDragon[]; campeon: string | null } | { ok: false };
 /** 3.4: panel de aumentos del overlay en ARAM: Caos. */
 export interface PanelAumentos {
   /** Nombre del campeón para el título. */
@@ -900,6 +915,8 @@ export interface ApiCoach {
    * ('coach:build-de'). Fuera de clasificatoria el rol es null.
    */
   buildDe(campeon: string, rol: Rol | null, modo?: ModoJuego): Promise<RespuestaBuildDe>;
+  /** Página «Aumentos»: todos los aumentos de ARAM: Caos; con un campeón (id de Data Dragon), su encaje con él ('coach:aumentos'). */
+  aumentos?(campeon?: string | null): Promise<RespuestaAumentos>;
   /** 3.9: enfrentamientos de línea de un campeón (id de Data Dragon) y rol ('coach:counters'). */
   counters?(campeon: string, rol: Rol): Promise<RespuestaCounters>;
   /** 3.9.1: mejores compañeros de equipo de un campeón (id de Data Dragon) y rol ('coach:sinergias'). */
