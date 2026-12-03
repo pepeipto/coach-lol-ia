@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Build, EntradaCampeon } from '@coach/shared';
 import { CabeceraCampeon, textoCambio } from '../src/renderer/principal/vistas/CabeceraCampeon';
 import { TarjetaContraRival, TarjetaIdeasBaneo } from '../src/renderer/principal/vistas/TarjetasEnfrentamientos';
@@ -9,6 +9,8 @@ import { CuerpoArena } from '../src/renderer/principal/vistas/TarjetasModo';
 import { VistaCampeones } from '../src/renderer/principal/vistas/VistaCampeones';
 import { t } from '../src/shared/i18n';
 import type { ApiCoach, EstadoEnfrentamientos, EstadoPrincipal, IdeasBaneoVista, RespuestaCampeones } from '../src/shared/tiposApp';
+
+beforeEach(() => localStorage.setItem('coachlolia.campeones.vista', 'tabla'));
 
 afterEach(() => {
   cleanup();

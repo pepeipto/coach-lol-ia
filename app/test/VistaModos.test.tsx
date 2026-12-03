@@ -9,6 +9,8 @@ import { VistaCampeones } from '../src/renderer/principal/vistas/VistaCampeones'
 import { t } from '../src/shared/i18n';
 import type { ApiCoach, EstadoPrincipal, RespuestaCampeones } from '../src/shared/tiposApp';
 
+beforeEach(() => localStorage.setItem('coachlolia.campeones.vista', 'tabla'));
+
 afterEach(cleanup);
 
 const el = (id: number, uso: number, partidas = 20): ElementoPopular => ({ id, partidas, uso });

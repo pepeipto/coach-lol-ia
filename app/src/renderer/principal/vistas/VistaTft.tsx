@@ -5,7 +5,8 @@ import { parcheVisible } from '../../../shared/parche';
 import type { CompTftVista, ElementoTftVista, ObjetosCampeonTftVista, RespuestaTft } from '../../../shared/tiposApp';
 import { alternarEnChuleta, MAX_CHULETA_TFT, type CompChuletaTft } from '../../../shared/tftChuleta';
 import { textoAcelerador } from '../../../shared/teclas';
-import { Aviso, Boton, clases, Tarjeta } from '../../comun/componentes';
+import { Aviso, Boton, clases, Pestanas, Tarjeta } from '../../comun/componentes';
+import { PlanificadorTft } from './PlanificadorTft';
 import { useAjustes } from './useAjustes';
 import { CabeceraVista } from './CabeceraVista';
 import { EstadoVacio } from './EstadoVacio';
@@ -228,6 +229,7 @@ function TarjetaChuleta({ elegidas, nombres, tecla, alQuitar }: { elegidas: read
 export function VistaTft() {
   const [estado, setEstado] = useState<RespuestaTft | 'cargando'>('cargando');
   const [intento, setIntento] = useState(0);
+  const [pestana, setPestana] = useState<'comps' | 'plan'>('comps');
   const [abierta, setAbierta] = useState<ElementoTftVista | null>(null);
   const [objetos, setObjetos] = useState<Record<string, ElementoTftVista[]>>({});
   const { ajustes, cambiar } = useAjustes();
@@ -264,12 +266,22 @@ export function VistaTft() {
   return (
     <div className="vista-ajustes vista-tft">
       <CabeceraVista titulo={t('tft.titulo')} descripcion={t('tft.desc')} />
-      {estado === 'cargando' && (
+      <Pestanas
+        etiqueta={t('tft.pestanas')}
+        activa={pestana}
+        alCambiar={(id) => setPestana(id as 'comps' | 'plan')}
+        opciones={[
+          { id: 'comps', texto: t('tft.pestanaComps') },
+          { id: 'plan', texto: t('tft.pestanaPlan') },
+        ]}
+      />
+      {pestana === 'plan' && <PlanificadorTft />}
+      {pestana === 'comps' && estado === 'cargando' && (
         <p className="texto-secundario" aria-busy="true">
           <LoaderCircle size={14} className="girando" aria-hidden="true" /> {t('tft.cargando')}
         </p>
       )}
-      {typeof estado === 'object' && !estado.ok && (
+      {pestana === 'comps' && typeof estado === 'object' && !estado.ok && (
         <EstadoVacio
           icono={<Hexagon size={28} />}
           titulo={t(estado.motivo === 'sin_datos' ? 'tft.sinDatos' : 'tft.sinConexion')}
@@ -280,7 +292,7 @@ export function VistaTft() {
           </Aviso>
         </EstadoVacio>
       )}
-      {typeof estado === 'object' && estado.ok && (
+      {pestana === 'comps' && typeof estado === 'object' && estado.ok && (
         <>
           <p className="tft-resumen texto-secundario">{t('tft.resumen', { parche: parcheVisible(estado.parche), n: estado.partidas })}</p>
           {ajustes && <TarjetaChuleta elegidas={chuleta} nombres={estado.comps} tecla={ajustes.teclaOverlay} alQuitar={(id) => cambiar({ ...ajustes, tftChuleta: chuleta.filter((c) => c.id !== id) })} />}

@@ -41,7 +41,7 @@ export interface Ajustes {
    * estimada con datos agregados del servidor (apagada por defecto); 3.18 `borde`, el borde rojo de posible gank
    * (encendido por defecto; ver consejos/peligroGank.ts).
    */
-  junglaEnemiga: { avisos: boolean; ruta: boolean; borde: boolean };
+  junglaEnemiga: { avisos: boolean; ruta: boolean; borde: boolean; /** 3.24.1: aspecto del borde: mancha de sangre (por defecto) o niebla de sangre. */ estiloBorde?: EstiloBordeGank };
   /**
    * Jungla con ruta automática (experimental): con ella el widget de la jungla marca solo el siguiente campamento de tu
    * ruta cuando el marcador de monstruos indica que acabas uno. Apagada por defecto; `inicio` es el campamento con el que empiezas.
@@ -407,6 +407,8 @@ export interface RutaJunglaCarga {
   primerGank?: { calle: 'top' | 'mid' | 'bot'; minuto: number } | null;
 }
 
+/** 3.24.1: aspecto del aviso de posible gank. */
+export type EstiloBordeGank = 'sangre' | 'niebla';
 /** 3.18: por qué se enciende el borde rojo de posible gank. */
 export type MotivoPeligroGank = 'primerGank' | 'visto' | 'ruta';
 /** 3.18: borde rojo de posible gank ('overlay:peligro'). Solo con datos oficiales; nunca dice dónde está el jungla. */
@@ -416,6 +418,8 @@ export interface PeligroGank {
   etiqueta: string;
   texto: string;
   duracionMs: number;
+  /** 3.24.1: aspecto elegido en Ajustes (ausente = sangre). */
+  estilo?: EstiloBordeGank;
 }
 
 /** 3.15: 'tft' es la chuleta fija de TFT (ni widgets ni voz). */
@@ -751,6 +755,11 @@ export interface ObjetosCampeonTftVista {
   populares: (ElementoTftVista & { frecuencia: number })[];
 }
 
+/** Respuesta de 'coach:tft-campeones': todas las unidades del set actual (para el planificador de equipo). */
+export type RespuestaCampeonesTft =
+  | { ok: true; set: number; campeones: ElementoTftVista[] }
+  | { ok: false; motivo: 'sin_datos' | 'sin_conexion' };
+
 /** Respuesta de 'coach:tft-objetos'. */
 export type RespuestaObjetosTft = { ok: true; objetos: ObjetosCampeonTftVista } | { ok: false; motivo: 'sin_datos' | 'sin_conexion' };
 
@@ -938,6 +947,8 @@ export interface ApiCoach {
   tft?(): Promise<RespuestaTft>;
   /** TFT: mejores objetos de una unidad, por su id interno ('coach:tft-objetos'). */
   tftObjetos?(id: string): Promise<RespuestaObjetosTft>;
+  /** TFT: unidades del set actual, para el planificador de equipo ('coach:tft-campeones'). */
+  tftCampeones?(): Promise<RespuestaCampeonesTft>;
   /** Objetos recomendados de varias unidades (bajo cada retrato de la pestaña TFT). */
   tftObjetosUnidades?(ids: string[]): Promise<Record<string, ElementoTftVista[]>>;
   /** 3.9: importa la build del cruce contra el rival de tu línea ('coach:importar-enfrentamiento'). */

@@ -2,6 +2,13 @@
 
 Todas las versiones de la app, de la más reciente a la más antigua. La vista «Novedades» de la app se genera a partir de `app/src/shared/novedades.ts`, que debe coincidir con este archivo (lo comprueba una prueba automática).
 
+## [3.25.0] - 2026-12-03
+
+- Tier list en rejilla: los campeones se ven por bandas de tier, con escudos y de un vistazo.
+- TFT: nuevo planificador de equipo del Set 19 para montar tu composición antes de jugar.
+- Overlay: la marca de sangre del aviso de gank es más pequeña y translúcida, y en Ajustes eliges entre sangre o niebla.
+- Mejoras hechas en colaboración con IA.
+
 ## [3.24.0] - 2026-12-02
 
 - Voz: la voz de más calidad del coach queda completa en los 5 idiomas, con los objetivos, el minuto de la ruta y el aviso de «Tu análisis está listo».

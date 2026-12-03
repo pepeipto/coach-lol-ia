@@ -112,6 +112,22 @@ describe('TFT: cliente', () => {
     expect(r['18_Ahri'][0].nombre).toBe('Guantelete enjoyado');
   });
 
+  it('planificador: unidades del set más reciente, con coste y por orden de coste', async () => {
+    const campeones = {
+      data: {
+        TFT18_Ahri: { id: 'TFT18_Ahri', name: 'Ahri', cost: 1 },
+        TFT19_Zed: { id: 'TFT19_Zed', name: 'Zed', cost: 3, image: { full: 'z.png', group: 'tft-champion' } },
+        TFT19_Jinx: { id: 'TFT19_Jinx', name: 'Jinx', cost: 1 },
+        TFT19_Trampa: { id: 'TFT19_Trampa', name: 'Trampa', cost: 0 },
+      },
+    };
+    const cliente = crearClienteTft({ urlServidor: 'https://api.ejemplo', fetch: fetchFalso({ 'es_MX/tft-champion.json': campeones }) });
+    const r = await cliente.campeones('16.22.1', 'es_MX');
+    expect(r.ok && r.set).toBe(19);
+    expect(r.ok && r.campeones.map((c) => c.id)).toEqual(['TFT19_Jinx', 'TFT19_Zed']);
+    expect(r.ok && r.campeones[1].coste).toBe(3);
+  });
+
   it('sin datos o sin conexión', async () => {
     expect(await crearClienteTft({ urlServidor: 'https://x', fetch: fetchFalso({}) }).comps('1', 'es_MX')).toEqual({ ok: false, motivo: 'sin_datos' });
     const caido = (async () => {
@@ -122,7 +138,7 @@ describe('TFT: cliente', () => {
 
   it('el IPC solo responde a la ventana principal y valida el id', async () => {
     const manejadores = new Map<string, (e: { sender: unknown }, ...a: unknown[]) => unknown>();
-    const cliente = { comps: vi.fn(async () => ({ ok: false, motivo: 'sin_datos' }) as RespuestaTft), objetos: vi.fn(), objetosUnidades: vi.fn(async () => ({})) };
+    const cliente = { comps: vi.fn(async () => ({ ok: false, motivo: 'sin_datos' }) as RespuestaTft), objetos: vi.fn(), objetosUnidades: vi.fn(async () => ({})), campeones: vi.fn() };
     registrarIpcTft({ handle: (c, m) => void manejadores.set(c, m) }, { esPrincipal: (s) => s === 'ok', version: async () => '1', locale: () => 'es_MX', cliente: () => cliente });
     await expect(manejadores.get('coach:tft')!({ sender: 'otro' })).rejects.toThrow();
     expect(await manejadores.get('coach:tft')!({ sender: 'ok' })).toEqual({ ok: false, motivo: 'sin_datos' });
