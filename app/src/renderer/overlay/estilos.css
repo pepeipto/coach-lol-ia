@@ -14,7 +14,7 @@ body { font-family: var(--fuente); }
 }
 /* 3.24: marca de sangre con imágenes propias (assets/peligro). Un único golpe de entrada (escala + opacidad) y el
    goteo que baja desde arriba; después queda quieta y se apaga con ov-peligro-fuera. Nada se anima en bucle. */
-.ov-peligro-sangre, .ov-peligro-goteo {
+.ov-peligro-sangre, .ov-peligro-goteo, .ov-peligro-niebla {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -22,13 +22,17 @@ body { font-family: var(--fuente); }
   object-fit: fill;
   pointer-events: none;
   user-select: none;
+  filter: opacity(0.8); /* 3.24.1: un pelín translúcida, se ve el juego a través */
 }
+.ov-peligro-niebla { animation: ov-niebla-entra 700ms ease-out both; }
+.ov-peligro[data-motivo='primerGank'] .ov-peligro-niebla,
+.ov-peligro[data-motivo='ruta'] .ov-peligro-niebla { filter: opacity(0.62); }
 .ov-peligro-sangre { transform-origin: 50% 50%; animation: ov-sangre-golpe 420ms cubic-bezier(0.2, 0.9, 0.25, 1) both; }
 .ov-peligro-goteo { animation: ov-sangre-goteo 1900ms cubic-bezier(0.3, 0.1, 0.4, 1) 160ms both; }
 .ov-peligro[data-motivo='primerGank'] .ov-peligro-sangre,
 .ov-peligro[data-motivo='ruta'] .ov-peligro-sangre,
 .ov-peligro[data-motivo='primerGank'] .ov-peligro-goteo,
-.ov-peligro[data-motivo='ruta'] .ov-peligro-goteo { filter: opacity(0.8); }
+.ov-peligro[data-motivo='ruta'] .ov-peligro-goteo { filter: opacity(0.62); }
 .ov-peligro-etiqueta {
   position: absolute;
   top: calc(14px * var(--ov-zoom, 1));
@@ -53,6 +57,10 @@ body { font-family: var(--fuente); }
   from { opacity: 0; transform: scale(1.18); }
   to { opacity: 1; transform: scale(1); }
 }
+@keyframes ov-niebla-entra {
+  from { opacity: 0; transform: scale(1.06); }
+  to { opacity: 1; transform: scale(1); }
+}
 @keyframes ov-sangre-goteo {
   from { clip-path: inset(0 0 100% 0); }
   to { clip-path: inset(0 0 0 0); }
@@ -62,6 +70,6 @@ body { font-family: var(--fuente); }
   100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ov-peligro-sangre, .ov-peligro-goteo { animation: none; }
+  .ov-peligro-sangre, .ov-peligro-goteo, .ov-peligro-niebla { animation: none; }
 }
 }
