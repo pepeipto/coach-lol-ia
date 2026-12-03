@@ -607,6 +607,17 @@ export function VistaOverlay({ plan, alVerPremium }: { plan: Plan | null; alVerP
                 marcado={ajustes.junglaEnemiga.borde}
                 alCambiar={(borde) => cambiar({ ...ajustes, junglaEnemiga: { ...ajustes.junglaEnemiga, borde } })}
               />
+              <label className="vo-select">
+                <span>{t('junglaEnemiga.estiloBorde')}</span>
+                <select
+                  value={ajustes.junglaEnemiga.estiloBorde ?? 'sangre'}
+                  disabled={!ajustes.junglaEnemiga.borde}
+                  onChange={(e) => cambiar({ ...ajustes, junglaEnemiga: { ...ajustes.junglaEnemiga, estiloBorde: e.target.value === 'niebla' ? 'niebla' : 'sangre' } })}
+                >
+                  <option value="sangre">{t('junglaEnemiga.estiloSangre')}</option>
+                  <option value="niebla">{t('junglaEnemiga.estiloNiebla')}</option>
+                </select>
+              </label>
             </div>
           ) : (
             <Esqueleto alto={38} />

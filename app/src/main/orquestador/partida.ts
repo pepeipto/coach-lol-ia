@@ -323,7 +323,7 @@ export function crearOrquestadorPartida(dep: Dependencias) {
     const peligro = detectorPeligro.procesar({ tiempo: estado.tiempo, modo: estado.modo, rol: rolReal, muerto: estado.muerto, avisos, rutaGank: ruta });
     if (!peligro || !ajustes.junglaEnemiga.borde) return;
     registrar('info', `Posible gank (${peligro.motivo})`);
-    dep.overlay.enviarPeligro?.(peligro);
+    dep.overlay.enviarPeligro?.({ ...peligro, estilo: ajustes.junglaEnemiga.estiloBorde ?? 'sangre' });
   }
 
   async function comprobarModo(mio: ConectorMinimo): Promise<void> {
