@@ -4,6 +4,12 @@ import type { Idioma } from './idiomas.ts';
 
 export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>> = {
   en: {
+    '3.25.0': [
+      "Tier list in a grid: champions are shown in tier bands, with shields, at a glance.",
+      "TFT: new Set 19 team planner to build your comp before playing.",
+      "Overlay: the gank warning blood mark is smaller and translucent, and in Settings you choose blood or mist.",
+      "Improvements made in collaboration with AI.",
+    ],
     '3.24.0': [
       "Voice: the coach's higher-quality voice is now complete in all 5 languages, including objectives, the route minute and the “Your analysis is ready” notice.",
       "The patch now shows the number players see (26.x) and warns when a tier has few games and is unreliable.",
@@ -180,6 +186,12 @@ export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>>
     ],
   },
   'pt-br': {
+    '3.25.0': [
+      "Tier list em grade: os campeões aparecem por faixas de tier, com escudos e num relance.",
+      "TFT: novo planejador de time do Set 19 para montar sua composição antes de jogar.",
+      "Overlay: a marca de sangue do aviso de gank é menor e translúcida, e nas Configurações você escolhe entre sangue ou névoa.",
+      "Melhorias feitas em colaboração com IA.",
+    ],
     '3.24.0': [
       "Voz: a voz de mais qualidade do coach fica completa nos 5 idiomas, com os objetivos, o minuto da rota e o aviso «Sua análise está pronta».",
       "O patch aparece com o número que o jogador vê (26.x) e avisa quando um tier tem poucas partidas e é pouco confiável.",
@@ -356,6 +368,12 @@ export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>>
     ],
   },
   fr: {
+    '3.25.0': [
+      "Tier list en grille : les champions s'affichent par bandes de tier, avec écussons, en un coup d'œil.",
+      "TFT : nouveau planificateur d'équipe du Set 19 pour monter ta compo avant de jouer.",
+      "Overlay : la marque de sang de l'alerte de gank est plus petite et translucide, et dans les Réglages tu choisis entre sang ou brume.",
+      "Améliorations réalisées en collaboration avec l'IA.",
+    ],
     '3.24.0': [
       "Voix : la voix de meilleure qualité du coach est complète dans les 5 langues, avec les objectifs, la minute de la route et l'avis « Ton analyse est prête ».",
       "Le patch s'affiche avec le numéro que voit le joueur (26.x) et prévient quand un tier a peu de parties et n'est pas fiable.",
@@ -532,6 +550,12 @@ export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>>
     ],
   },
   de: {
+    '3.25.0': [
+      "Tier-Liste als Raster: Champions erscheinen in Tier-Bändern, mit Wappen, auf einen Blick.",
+      "TFT: neuer Team-Planer für Set 19, um deine Komposition vor dem Spiel zu bauen.",
+      "Overlay: Die Blutmarke der Gank-Warnung ist kleiner und durchscheinend, und in den Einstellungen wählst du Blut oder Nebel.",
+      "Verbesserungen in Zusammenarbeit mit KI.",
+    ],
     '3.24.0': [
       "Stimme: Die hochwertigere Stimme des Coachs ist jetzt in allen 5 Sprachen vollständig, mit Objectives, der Routenminute und dem Hinweis „Deine Analyse ist fertig“.",
       "Der Patch wird mit der Nummer angezeigt, die Spieler sehen (26.x), und warnt, wenn ein Tier wenige Spiele hat und unzuverlässig ist.",

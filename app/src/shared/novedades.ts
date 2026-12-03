@@ -11,6 +11,16 @@ export interface EntradaNovedades {
 
 export const NOVEDADES: EntradaNovedades[] = [
   {
+    version: '3.25.0',
+    fecha: '2026-12-03',
+    puntos: [
+      'Tier list en rejilla: los campeones se ven por bandas de tier, con escudos y de un vistazo.',
+      'TFT: nuevo planificador de equipo del Set 19 para montar tu composición antes de jugar.',
+      'Overlay: la marca de sangre del aviso de gank es más pequeña y translúcida, y en Ajustes eliges entre sangre o niebla.',
+      'Mejoras hechas en colaboración con IA.',
+    ],
+  },
+  {
     version: '3.24.0',
     fecha: '2026-12-02',
     puntos: [
