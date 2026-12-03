@@ -8,6 +8,7 @@ from PIL import Image, ImageFilter
 
 W, H = 1920, 1080
 rng = np.random.default_rng(2612)
+K = 0.78  # escala del tamaño de la marca (3.24.1: un ~22 % más pequeña a petición de Carlos)
 OUT = Path(__file__).resolve().parents[1] / 'src/renderer/overlay/assets/peligro'
 
 
@@ -34,7 +35,7 @@ esq = np.minimum(np.minimum(xx, W - 1 - xx) / 420, 1) + np.minimum(np.minimum(yy
 esq = np.clip(1 - esq / 1.1, 0, 1)
 n = fbm()
 grosor = 16 + 90 * np.maximum(n - 0.4, 0) * 1.6 + 70 * esq ** 1.6
-grosor = np.maximum(grosor, 10)
+grosor = np.maximum(grosor * K, 8)
 # Borde líquido: transición corta (casi nítida) para que parezca sangre húmeda y no una sombra.
 base = np.clip((grosor - d) / 5 + 0.5, 0, 1)
 
@@ -45,15 +46,15 @@ dr = ImageDraw.Draw(sal)
 for _ in range(520):
     lado = rng.integers(0, 4)
     t = rng.random()
-    prof = (rng.random() ** 2.2) * 230 + 20
+    prof = ((rng.random() ** 2.2) * 230 + 20) * K
     if lado == 0: x, y = t * W, prof
     elif lado == 1: x, y = t * W, H - prof
     elif lado == 2: x, y = prof * 1.4, t * H
     else: x, y = W - prof * 1.4, t * H
-    r = 1.5 + (rng.random() ** 3) * 11 * (1 - min(prof, 250) / 330)
+    r = 1.5 + (rng.random() ** 3) * 11 * K * (1 - min(prof / K, 250) / 330)
     dr.ellipse([x - r, y - r * rng.uniform(.8, 1.5), x + r, y + r * rng.uniform(.8, 1.5)], fill=255)
 sal = np.asarray(sal, np.float32) / 255
-base = np.maximum(base, sal * (d < grosor + 260))
+base = np.maximum(base, sal * (d < grosor + 260 * K))
 
 # Goteo: chorros que bajan desde el borde de arriba (la gravedad manda), con punta redonda.
 gt = Image.new('L', (W, H), 0)
@@ -61,7 +62,7 @@ dg = ImageDraw.Draw(gt)
 for _ in range(26):
     x = rng.uniform(30, W - 30)
     ancho = rng.uniform(4, 12)
-    largo = rng.uniform(50, 230) * (1 - 0.45 * abs(x - W / 2) / (W / 2) * 0)
+    largo = rng.uniform(50, 230) * K * (1 - 0.45 * abs(x - W / 2) / (W / 2) * 0)
     y0 = 0
     dg.rounded_rectangle([x - ancho / 2, y0, x + ancho / 2, largo], radius=ancho / 2, fill=255)
     dg.ellipse([x - ancho * .8, largo - ancho * .9, x + ancho * .8, largo + ancho * .9], fill=255)
@@ -86,7 +87,7 @@ def pintar(masa, profundidad):
     borde = np.clip(masa - blur(masa, 4.5), 0, 1) * 1.8
     r = r * (1 - borde * .45); g = g * (1 - borde * .5)
     # Halo: el rojo se esparce suavemente más allá de la mancha, sin llegar al centro.
-    halo = np.exp(-np.maximum(d - grosor, 0) / 140) * 0.42 * (d < grosor + 420)
+    halo = np.exp(-np.maximum(d - grosor, 0) / (140 * K)) * 0.42 * (d < grosor + 420 * K)
     alfa = np.maximum(masa * 0.88, halo * (1 - masa))
     img = np.dstack([r, g, b, alfa * 255]).clip(0, 255).astype(np.uint8)
     return Image.fromarray(img, 'RGBA')
