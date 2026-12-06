@@ -7,7 +7,7 @@ import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
 import BannerCookies from '../components/BannerCookies.astro';
 import Asistente from '../components/Asistente.astro';
-import { ADSENSE_CLIENT, API_URL, CORREO_SOPORTE, GOOGLE_VERIFICACION, NOMBRE, URL_REPO } from '../lib/sitio';
+import { ADSENSE_CLIENT, API_URL, CORREO_SOPORTE, GOOGLE_VERIFICACION, NOMBRE, REDES, URL_REPO } from '../lib/sitio';
 import { alternativas, canonica, INFO, IDIOMAS, ruta, SITIO, t, type Idioma, type Pagina } from '../i18n';
 
 interface Miga {
@@ -62,13 +62,15 @@ const organizacion = {
   name: NOMBRE,
   url: `${SITIO}/`,
   logo: { '@type': 'ImageObject', url: `${SITIO}/iconos/icono-512.png`, width: 512, height: 512 },
+  alternateName: ['CoachLoLIA', 'Coach LoL AI', 'coachlolia.com'],
   email: CORREO_SOPORTE,
-  sameAs: [URL_REPO],
+  sameAs: [URL_REPO, ...REDES.map((r) => r.url)],
 };
 const sitioWeb = {
   '@type': 'WebSite',
   '@id': `${SITIO}/#web`,
   name: NOMBRE,
+  alternateName: ['CoachLoLIA', 'Coach LoL AI', 'coachlolia.com'],
   url: `${SITIO}/`,
   inLanguage: IDIOMAS.map((l) => INFO[l].hreflang),
   publisher: { '@id': `${SITIO}/#organizacion` },
