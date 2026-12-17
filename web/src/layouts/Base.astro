@@ -129,7 +129,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo })
     <meta name="twitter:image" content={ogImagen} />
     <meta name="twitter:image:alt" content={tx.meta.ogAlt} />
     <script type="application/ld+json" set:html={ld} />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>document.documentElement.classList.add('js');(function(){var d=new Date(),c=(d.getMonth()+1)*100+d.getDate();if(c>=1215||c<=106||location.search.indexOf('navidad')>-1)document.documentElement.classList.add('navidad');})();</script>
   </head>
   <body>
     <a class="saltar" href="#contenido">{tx.comun.saltar}</a>
