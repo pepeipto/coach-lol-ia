@@ -21,6 +21,7 @@ import { VistaOverlay } from './vistas/VistaOverlay';
 import { VistaPremium } from './vistas/VistaPremium';
 import { Arranque } from './Arranque';
 import { createPortal } from 'react-dom';
+import { EfectosTemporada } from './EfectosTemporada';
 import { IntroLogo, introPermitida } from './IntroLogo';
 import { BarraLateral, type Vista } from './BarraLateral';
 import { BarraTitulo } from './BarraTitulo';
@@ -223,6 +224,7 @@ export function App({ premiumHabilitado = PREMIUM_HABILITADO }: { premiumHabilit
         </div>
         <PieLegal />
       </main>
+      <EfectosTemporada />
       <Arranque alVerTodas={() => setVista('novedades')} />
       {/* Fuera de .app (portal): si no, el desenfoque con el que la app espera detrás también difuminaba el emblema. */}
       {intro && createPortal(<IntroLogo alTerminar={() => setIntro(false)} />, document.body)}

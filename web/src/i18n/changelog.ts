@@ -4,6 +4,10 @@ import type { Idioma } from './idiomas.ts';
 
 export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>> = {
   en: {
+    '3.26.0': [
+      "Christmas style: the website gets dressed for Christmas and the app adds a Christmas season to its seasonal effects (off by default; turn them on in Settings).",
+      "Improvements made in collaboration with AI.",
+    ],
     '3.25.0': [
       "Tier list in a grid: champions are shown in tier bands, with shields, at a glance.",
       "TFT: new Set 19 team planner to build your comp before playing.",
@@ -186,6 +190,10 @@ export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>>
     ],
   },
   'pt-br': {
+    '3.26.0': [
+      "Estilo natalino: o site se veste de Natal e o app estreia a temporada de Natal nos efeitos de temporada (desligados por padrão; ligue em Configurações).",
+      "Melhorias feitas em colaboração com IA.",
+    ],
     '3.25.0': [
       "Tier list em grade: os campeões aparecem por faixas de tier, com escudos e num relance.",
       "TFT: novo planejador de time do Set 19 para montar sua composição antes de jogar.",
@@ -368,6 +376,10 @@ export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>>
     ],
   },
   fr: {
+    '3.26.0': [
+      "Style de Noël : le site se pare pour Noël et l'app ajoute la saison de Noël à ses effets de saison (désactivés par défaut ; à activer dans les Réglages).",
+      "Améliorations réalisées en collaboration avec l'IA.",
+    ],
     '3.25.0': [
       "Tier list en grille : les champions s'affichent par bandes de tier, avec écussons, en un coup d'œil.",
       "TFT : nouveau planificateur d'équipe du Set 19 pour monter ta compo avant de jouer.",
@@ -550,6 +562,10 @@ export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>>
     ],
   },
   de: {
+    '3.26.0': [
+      "Weihnachtsstil: Die Website bekommt ein Weihnachtsdesign und die App eine Weihnachtssaison bei den Saisoneffekten (standardmäßig aus; in den Einstellungen einschaltbar).",
+      "Verbesserungen in Zusammenarbeit mit KI.",
+    ],
     '3.25.0': [
       "Tier-Liste als Raster: Champions erscheinen in Tier-Bändern, mit Wappen, auf einen Blick.",
       "TFT: neuer Team-Planer für Set 19, um deine Komposition vor dem Spiel zu bauen.",

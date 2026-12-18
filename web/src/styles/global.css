@@ -384,3 +384,50 @@ code {
   left: 4px;
   transform: none;
 }
+
+/* Navidad (15 dic - 6 ene, o ?navidad): luces en la cabecera, nieve suave y acentos rojos y dorados. Solo CSS propio. */
+html.navidad {
+  --dorado: #f0c96a;
+  --dorado-claro: #ffe3a0;
+}
+html.navidad .cabecera {
+  border-bottom-color: rgb(220 45 55 / 0.5);
+}
+html.navidad .cabecera::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12px 6px, #ff4a55 0 3px, transparent 4px) 0 0 / 96px 12px repeat-x,
+    radial-gradient(circle at 36px 6px, #ffd678 0 3px, transparent 4px) 0 0 / 96px 12px repeat-x,
+    radial-gradient(circle at 60px 6px, #3fd27f 0 3px, transparent 4px) 0 0 / 96px 12px repeat-x,
+    radial-gradient(circle at 84px 6px, #6fb3ff 0 3px, transparent 4px) 0 0 / 96px 12px repeat-x;
+  filter: drop-shadow(0 0 5px rgb(255 214 120 / 0.7));
+  animation: nav-luces 2.4s ease-in-out infinite alternate;
+}
+html.navidad body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background:
+    radial-gradient(2px 2px at 20px 30px, #fff 50%, transparent 51%),
+    radial-gradient(3px 3px at 90px 120px, rgb(255 255 255 / 0.85) 50%, transparent 51%),
+    radial-gradient(2px 2px at 160px 70px, #fff 50%, transparent 51%),
+    radial-gradient(2.5px 2.5px at 230px 190px, rgb(255 255 255 / 0.8) 50%, transparent 51%),
+    radial-gradient(2px 2px at 300px 20px, #fff 50%, transparent 51%);
+  background-size: 320px 240px;
+  opacity: 0.55;
+  animation: nav-nieve 14s linear infinite;
+}
+@keyframes nav-nieve { to { background-position: 40px 240px; } }
+@keyframes nav-luces { from { opacity: 0.55; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  html.navidad .cabecera::before,
+  html.navidad body::after { animation: none; }
+}

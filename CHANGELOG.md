@@ -2,6 +2,11 @@
 
 Todas las versiones de la app, de la más reciente a la más antigua. La vista «Novedades» de la app se genera a partir de `app/src/shared/novedades.ts`, que debe coincidir con este archivo (lo comprueba una prueba automática).
 
+## [3.26.0] - 2026-12-18
+
+- Estilo navideño: la web se viste de Navidad y la app estrena la temporada Navidad en los efectos de temporada (apagados por defecto; se encienden en Ajustes).
+- Mejoras hechas en colaboración con IA.
+
 ## [3.25.0] - 2026-12-03
 
 - Tier list en rejilla: los campeones se ven por bandas de tier, con escudos y de un vistazo.
