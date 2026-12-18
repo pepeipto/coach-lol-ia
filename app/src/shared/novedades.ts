@@ -11,6 +11,14 @@ export interface EntradaNovedades {
 
 export const NOVEDADES: EntradaNovedades[] = [
   {
+    version: '3.26.0',
+    fecha: '2026-12-18',
+    puntos: [
+      'Estilo navideño: la web se viste de Navidad y la app estrena la temporada Navidad en los efectos de temporada (apagados por defecto; se encienden en Ajustes).',
+      'Mejoras hechas en colaboración con IA.',
+    ],
+  },
+  {
     version: '3.25.0',
     fecha: '2026-12-03',
     puntos: [
