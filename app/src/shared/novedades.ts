@@ -11,6 +11,15 @@ export interface EntradaNovedades {
 
 export const NOVEDADES: EntradaNovedades[] = [
   {
+    version: '3.27.0',
+    fecha: '2026-12-22',
+    puntos: [
+      'Invita a un amigo: comparte tu código y, cuando tu amigo haga su primer análisis, los dos ganáis 3 partidas con IA de regalo.',
+      'Plan Gratis: aviso cuando te queda 1 partida con IA este mes, con botón para copiar tu invitación.',
+      'Mejoras hechas en colaboración con IA.',
+    ],
+  },
+  {
     version: '3.26.0',
     fecha: '2026-12-18',
     puntos: [

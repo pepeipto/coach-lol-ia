@@ -4,6 +4,11 @@ import type { Idioma } from './idiomas.ts';
 
 export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>> = {
   en: {
+    '3.27.0': [
+      "Invite a friend: share your code and, when your friend does their first analysis, you both get 3 free AI games.",
+      "Free plan: a notice when you have 1 AI game left this month, with a button to copy your invite.",
+      "Improvements made in collaboration with AI.",
+    ],
     '3.26.0': [
       "Christmas style: the website gets dressed for Christmas and the app adds a Christmas season to its seasonal effects (off by default; turn them on in Settings).",
       "Improvements made in collaboration with AI.",
@@ -190,6 +195,11 @@ export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>>
     ],
   },
   'pt-br': {
+    '3.27.0': [
+      "Convide um amigo: compartilhe seu código e, quando seu amigo fizer a primeira análise, vocês dois ganham 3 partidas com IA de presente.",
+      "Plano Grátis: aviso quando resta 1 partida com IA neste mês, com botão para copiar seu convite.",
+      "Melhorias feitas em colaboração com IA.",
+    ],
     '3.26.0': [
       "Estilo natalino: o site se veste de Natal e o app estreia a temporada de Natal nos efeitos de temporada (desligados por padrão; ligue em Configurações).",
       "Melhorias feitas em colaboração com IA.",
@@ -376,6 +386,11 @@ export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>>
     ],
   },
   fr: {
+    '3.27.0': [
+      "Invite un ami : partage ton code et, quand ton ami fait sa première analyse, vous gagnez tous les deux 3 parties avec IA offertes.",
+      "Offre Gratuite : un avis quand il te reste 1 partie avec IA ce mois-ci, avec un bouton pour copier ton invitation.",
+      "Améliorations réalisées en collaboration avec l'IA.",
+    ],
     '3.26.0': [
       "Style de Noël : le site se pare pour Noël et l'app ajoute la saison de Noël à ses effets de saison (désactivés par défaut ; à activer dans les Réglages).",
       "Améliorations réalisées en collaboration avec l'IA.",
@@ -562,6 +577,11 @@ export const NOTAS_TRADUCIDAS: Partial<Record<Idioma, Record<string, string[]>>>
     ],
   },
   de: {
+    '3.27.0': [
+      "Lade einen Freund ein: Teile deinen Code, und wenn dein Freund seine erste Analyse macht, bekommt ihr beide 3 KI-Spiele geschenkt.",
+      "Gratis-Plan: Hinweis, wenn dir diesen Monat noch 1 KI-Spiel bleibt, mit Button zum Kopieren deiner Einladung.",
+      "Verbesserungen in Zusammenarbeit mit KI.",
+    ],
     '3.26.0': [
       "Weihnachtsstil: Die Website bekommt ein Weihnachtsdesign und die App eine Weihnachtssaison bei den Saisoneffekten (standardmäßig aus; in den Einstellungen einschaltbar).",
       "Verbesserungen in Zusammenarbeit mit KI.",
