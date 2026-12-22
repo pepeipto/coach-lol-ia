@@ -2,6 +2,12 @@
 
 Todas las versiones de la app, de la más reciente a la más antigua. La vista «Novedades» de la app se genera a partir de `app/src/shared/novedades.ts`, que debe coincidir con este archivo (lo comprueba una prueba automática).
 
+## [3.27.0] - 2026-12-22
+
+- Invita a un amigo: comparte tu código y, cuando tu amigo haga su primer análisis, los dos ganáis 3 partidas con IA de regalo.
+- Plan Gratis: aviso cuando te queda 1 partida con IA este mes, con botón para copiar tu invitación.
+- Mejoras hechas en colaboración con IA.
+
 ## [3.26.0] - 2026-12-18
 
 - Estilo navideño: la web se viste de Navidad y la app estrena la temporada Navidad en los efectos de temporada (apagados por defecto; se encienden en Ajustes).
