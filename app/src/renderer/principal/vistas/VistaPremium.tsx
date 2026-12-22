@@ -3,6 +3,7 @@ import { BadgeCheck, Check, Crown, ExternalLink, KeyRound, LifeBuoy } from 'luci
 import { t } from '../../../shared/i18n';
 import type { EstadoLicencia } from '../../../shared/tiposApp';
 import { Aviso, Boton, Esqueleto, Insignia, Tarjeta } from '../../comun/componentes';
+import { TarjetaInvitar } from './TarjetaInvitar';
 import { AvisoEstadoLicencia, BotonQuitarLicencia, fechaRenovacion, FormularioLicencia, textoPrueba, useAhora } from './Licencia';
 
 const BENEFICIOS = ['partidas', 'preguntas', 'paquetes', 'anual', 'apoyo'] as const;
@@ -90,6 +91,7 @@ export function VistaPremium({ licencia, alCambiarLicencia }: Props) {
         <Tarjeta titulo={t('premium.incluido')} icono={<Crown size={15} />}>
           <Beneficios />
         </Tarjeta>
+        <TarjetaInvitar />
         <Soporte />
       </div>
     );
@@ -120,6 +122,7 @@ export function VistaPremium({ licencia, alCambiarLicencia }: Props) {
         <FormularioLicencia alCambiarLicencia={alCambiarLicencia} alActivar={() => setRecienActivada(true)} />
       </Tarjeta>
       <p className="texto-secundario centrado">{t('premium.gratisIncluye')}</p>
+      <TarjetaInvitar />
       <Soporte />
     </div>
   );

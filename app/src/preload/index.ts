@@ -107,6 +107,9 @@ const api: ApiCoach = {
   coachPersonal: (mensajes) => ipcRenderer.invoke('coach:personal', mensajes),
   consumo: () => ipcRenderer.invoke('coach:consumo'),
   estadoServidor: () => ipcRenderer.invoke('coach:estado-servidor'),
+  invitacion: () => ipcRenderer.invoke('coach:invitacion'),
+  canjearInvitacion: (codigo) => ipcRenderer.invoke('coach:invitacion-canjear', codigo),
+  cuota: () => ipcRenderer.invoke('coach:cuota'),
   alPerfil: (cb) => {
     const oyente = (_e: unknown, p: Perfil) => cb(p);
     ipcRenderer.on('coach:perfil', oyente);

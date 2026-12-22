@@ -9,6 +9,7 @@ import { CabeceraVista } from './CabeceraVista';
 import { EstadoVacio } from './EstadoVacio';
 import { claveColaNormal, esColaRotativa } from '../../../shared/colas';
 import { BotonMasCuota } from './BotonMasCuota';
+import { AvisoCuotaBaja } from './TarjetaInvitar';
 
 /** 3.8: nombre del modo de un análisis: «Normal», «Flex»… en las normales; «Otro modo» en los rotativos. */
 function nombreModoAnalisis(e: Pick<EntradaAnalisis, 'modo' | 'cola'>): string {
@@ -491,6 +492,7 @@ export function VistaAnalisis({ activado = true }: { activado?: boolean }) {
           {t(`analisis.error.${error}`)}
         </Aviso>
       )}
+      <AvisoCuotaBaja />
       {!activado && <Aviso tono="info">{t('analisis.desactivado')}</Aviso>}
       {lista && lista.length === 0 && estado.estado !== 'analizando' && (
         <EstadoVacio icono={<BrainCircuit size={28} />} titulo={t('analisis.vacio.titulo')} descripcion={t('analisis.vacio.desc')} />
