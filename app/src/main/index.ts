@@ -44,6 +44,7 @@ import { crearControlOverlay } from './ventanas/overlayControl';
 import { DIR_LOL_POR_DEFECTO, leerEscalaHud } from './partida/escalaHud';
 import type { EscalaHud } from '../shared/tiposApp';
 import { crearVentanaPrincipal } from './ventanas/principal';
+import { crearInvitacion, registrarIpcInvitacion } from './invitacion';
 import { registrarIpcWeb } from './web';
 import { programarDescargaAutomatica } from './voz/descargaAuto';
 import { iniciarVozNatural } from './voz/inicioVoz';
@@ -155,6 +156,8 @@ function iniciar(): void {
     const temporizadorLicencia = setInterval(() => void licencia.comprobar(), INTERVALO_COMPROBACION_MS);
     app.on('will-quit', () => clearInterval(temporizadorLicencia));
   }
+  // «Invita a un amigo» y partidas que te quedan (solo con Premium: son cuotas del servidor).
+  if (cabecerasCuota) registrarIpcInvitacion(ipcMain, crearInvitacion({ urlServidor: () => urlServidor(), cabeceras: cabecerasCuota }), esPrincipal);
   // Páginas de la web (lista blanca validada en main): /apoyar con Premium desactivado.
   registrarIpcWeb(ipcMain, { abrir: (url) => shell.openExternal(url), esPrincipal });
   // Asistente de soporte: la ventana pregunta a través de main, que valida y llama al servidor.

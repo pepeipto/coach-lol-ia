@@ -990,6 +990,12 @@ export interface ApiCoach {
   consumo?(): Promise<{ ramMb: number; cpu: number }>;
   /** Si nuestro servidor puede consultar a Riot ('coach:estado-servidor', de su `/salud`). */
   estadoServidor?(): Promise<{ riot: 'ok' | 'caducada' | 'desconocida' }>;
+  /** «Invita a un amigo»: tu código y tus partidas de regalo ('coach:invitacion'); null sin servidor. */
+  invitacion?(): Promise<EstadoInvitacion | null>;
+  /** Canjea el código de un amigo ('coach:invitacion-canjear'). */
+  canjearInvitacion?(codigo: string): Promise<ResultadoCanje>;
+  /** Partidas con IA que te quedan este mes ('coach:cuota'); null si no se sabe. */
+  cuota?(): Promise<CuotaApp | null>;
   /** 3.5: el perfil cambió (evento 'coach:perfil'). */
   alPerfil?(cb: (p: import('./perfil').Perfil) => void): () => void;
   /** 3.8: estado de la fuente para OBS ('streamer:obs-estado'). */
@@ -1014,6 +1020,28 @@ export type RutaWeb = '/premium' | '/premium/gestionar' | '/apoyar' | '/descarga
 
 export type Plan = 'gratis' | 'premium';
 export type TipoLicencia = 'suscripcion' | 'vitalicia' | 'prueba';
+/** Respuesta de GET /api/premium/invitacion. */
+export interface EstadoInvitacion {
+  codigo: string;
+  /** Amigos que ya te dieron premio. */
+  invitados: number;
+  tope: number;
+  /** Partidas de regalo que te quedan. */
+  saldo: number;
+  /** Partidas que gana cada uno. */
+  premio: number;
+  yaCanjeado: boolean;
+}
+
+export type MotivoCanje = 'codigo_desconocido' | 'codigo_propio' | 'ya_canjeado' | 'equipo_no_nuevo' | 'misma_red' | 'red_repetida' | 'codigo_agotado' | 'plan_de_pago' | 'sin_conexion';
+export type ResultadoCanje = { ok: true; premio: number } | { ok: false; motivo: MotivoCanje };
+
+/** Partidas con IA que quedan este mes. */
+export interface CuotaApp {
+  plan: string;
+  partidasRestantes: number;
+}
+
 export interface EstadoLicencia {
   plan: Plan;
   estado:
