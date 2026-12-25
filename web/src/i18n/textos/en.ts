@@ -9,9 +9,9 @@ export const en: Textos = {
     lema: 'Your League of Legends coach, in real time and in your language.',
     paginas: {
       inicio: {
-        titulo: 'Coach LoL IA: AI League of Legends coach, builds and overlay',
+        titulo: 'Coach LoL IA: free AI LoL coach for League of Legends',
         descripcion:
-          'Your AI League of Legends coach: it reviews your games, talks you through each match by voice and gives you Emerald+ builds and one-click runes. Free, official Riot APIs.',
+          'Free AI League of Legends coach: it reviews your LoL games, talks you through each match by voice and gives you Emerald+ builds and one-click runes. Official Riot APIs.',
       },
       descargar: {
         titulo: 'Download Coach LoL IA for free on Windows 10 and 11',
